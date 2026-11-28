@@ -9,8 +9,9 @@ editor: visual
 
 ```{r}
 #| echo: false
-library(readr)
-library(tidyverse)
+library("readr")
+library("here")
+library("tidyverse")
 
 my_data_folder <- "~/"
 dest_file <- file.path(my_data_folder, "stressEcho.csv")
@@ -88,5 +89,6 @@ stressEcho <- stressEcho |>
 ```
 
 ```{r}
-view(stressEcho)
+write_tsv(x=stressEcho,
+          file = here("data/0_clean_data.tsv"))
 ```

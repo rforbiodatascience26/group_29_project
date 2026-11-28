@@ -19,27 +19,27 @@ incremental: true
 ## Introduction
 
 ::: incremental
--   Prediction of the probabilities of a cardiac event to occurr is essential since the corresponding follow-ups can be done to the most vulnerable groups
+-   Prediction of the probabilities of a cardiac event to occur is essential since the corresponding follow-ups can be done to the most vulnerable groups
 -   Question: Is medical story related to cardiac events events?
--   [Question C]
--   [Question D]
--   [Question E]
+-   \[Question C\]
+-   \[Question D\]
+-   \[Question E\]
 :::
 
 ## Materials and methods: dataset
 
 ::: incremental
--   Obtained from a UCLA study on whether dobutamine stress testing can help
-    predict cardiac events
+-   Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
 -   31 variables measured in 558 patients
 :::
+
 ## Materials and methods: dataset
 
 maybe adding here an image of the dataset and explain the variables is interesting
 
 ## Materials and methods: data wrangling
 
-```{.r code-line-numbers="|2|3-5|6-11"}
+``` {.r code-line-numbers="|2|3-5|6-11"}
 stressEcho <- stressEcho |>
   select(-...1) |>
   rename(
@@ -53,53 +53,59 @@ stressEcho <- stressEcho |>
   )
 ```
 
-[Workflow in one sentence: load, clean, augment, analyse]
+\[Workflow in one sentence: load, clean, augment, analyse\]
 
-## [Finding: medical history and event rates]
+## Event rates are higher with more medical history
 
-[Insert Figure 1]
+:::: {.r-stack}
+::: {.fragment .fade-out fragment-index=1}
+![](../results/01_event_rates_plot.png){width="900px"}
 
-<!-- ![](../results/05_history_rates.png){height="450px" fig-align="center"} -->
+All six factors had higher raw rates.
+:::
 
-[One sentence: unadjusted result]
+::: {.fragment fragment-index=1}
+![](../results/01_burden_plot.png){width="900px"}
 
-## [Finding: association after adjustment]
+Event rates rose with the number of history factors.
+:::
+::::
 
-[Insert forest plot]
+## MI, hypertension and diabetes remain after adjustment
 
-<!-- ![](../results/05_odds_ratios.png){height="420px" fig-align="center"} -->
+![](../results/01_forest_plot.png){.nostretch fig-align="center" width="900px"}
 
-[Adjusted result, burden score result and main caveat]
+Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
-## [Person C: stress echo finding]
+## \[Person C: stress echo finding\]
 
-[Figure]
+\[Figure\]
 
-[One result sentence]
+\[One result sentence\]
 
-## [Person D: dobutamine finding]
+## \[Person D: dobutamine finding\]
 
-[Figure]
+\[Figure\]
 
-[One result sentence]
+\[One result sentence\]
 
-## [Person D: dobutamine comparison]
+## \[Person D: dobutamine comparison\]
 
-[Figure]
+\[Figure\]
 
-[One result sentence]
+\[One result sentence\]
 
-## [Person E: age, sex and other factors]
+## \[Person E: age, sex and other factors\]
 
-[Figure]
+\[Figure\]
 
-[One result sentence]
+\[One result sentence\]
 
 ## Discussion and conclusion
 
 ::: incremental
--   [Main answer across the four questions]
--   [Limitations: observational data, number of events]
--   [Data quality issues and how they were handled]
--   [Take-home message]
+-   \[Main answer across the four questions\]
+-   \[Limitations: observational data, number of events\]
+-   \[Data quality issues and how they were handled\]
+-   \[Take-home message\]
 :::

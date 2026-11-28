@@ -431,7 +431,7 @@ Vera
 <h2>Introduction</h2>
 <div>
 <ul>
-<li class="fragment">Prediction of the probabilities of a cardiac event to occurr is essential since the corresponding follow-ups can be done to the most vulnerable groups</li>
+<li class="fragment">Prediction of the probabilities of a cardiac event to occur is essential since the corresponding follow-ups can be done to the most vulnerable groups</li>
 <li class="fragment">Question: Is medical story related to cardiac events events?</li>
 <li class="fragment">[Question C]</li>
 <li class="fragment">[Question D]</li>
@@ -467,17 +467,27 @@ Vera
 <span id="cb1-11"><a href=""></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>[Workflow in one sentence: load, clean, augment, analyse]</p>
 </section>
-<section id="finding-medical-history-and-event-rates" class="slide level2">
-<h2>[Finding: medical history and event rates]</h2>
-<p>[Insert Figure 1]</p>
-<!-- ![](../results/05_history_rates.png){height="450px" fig-align="center"} -->
-<p>[One sentence: unadjusted result]</p>
+<section id="event-rates-are-higher-with-more-medical-history" class="slide level2">
+<h2>Event rates are higher with more medical history</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1">
+<p><img data-src="../results/01_event_rates_plot.png" width="900"></p>
+<p>All six factors had higher raw rates.</p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<p><img data-src="../results/01_burden_plot.png" width="900"></p>
+<p>Event rates rose with the number of history factors.</p>
+</div>
+</div>
 </section>
-<section id="finding-association-after-adjustment" class="slide level2">
-<h2>[Finding: association after adjustment]</h2>
-<p>[Insert forest plot]</p>
-<!-- ![](../results/05_odds_ratios.png){height="420px" fig-align="center"} -->
-<p>[Adjusted result, burden score result and main caveat]</p>
+<section id="mi-hypertension-and-diabetes-remain-after-adjustment" class="slide level2">
+<h2>MI, hypertension and diabetes remain after adjustment</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../results/01_forest_plot.png" class="quarto-figure quarto-figure-center" width="900"></p>
+</figure>
+</div>
+<p>Angioplasty and bypass: higher raw rates, but no clear adjusted association.</p>
 </section>
 <section id="person-c-stress-echo-finding" class="slide level2">
 <h2>[Person C: stress echo finding]</h2>
