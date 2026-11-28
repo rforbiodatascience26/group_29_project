@@ -1,42 +1,48 @@
 ---
 title: "1_medical_story_related_to_events"
 author: "Jose Antonio Muriel Muriel"
-format: html
+format:
+  html:
+    embed-resources: true
 editor: visual
 ---
 
+## 0. Package & data loading
+
 ```{r}
-library(broom)
-library(here)
-library(PNWColors)
+library("tidyverse")
+library("broom") 
+library("here") #to save the files in the corresponding places
+library("PNWColors") #color palette used in the project
+```
+
+```{r}
+stress_echo <- read_tsv(file = here("data/0_clean_data.tsv"))
 ```
 
 ## 1. Is medical history related to cardiac events?
 
 ### 1.1 Introduction
 
-Stress echocardiography is used to detect coronary artery disease and to estimate which patients are at risk of future cardiac problems. In the UCLA dataset used here (Garfinkel et al., 1999), 558 patients had a dobutamine stress echocardiogram and were followed for one year. During follow-up Garfinkel et al. recorded whether each patient had a new heart attack, an angioplasty, bypass surgery or died of cardiac causes. We combine these into a single outcome, `any event`.
+Stress echocardiography is used to detect coronary artery disease and to estimate which patients are at risk of future cardiac problems. In the UCLA dataset used here (Krivokapich et al., 1999), 558 patients had a dobutamine stress echocardiogram and were followed for one year. During follow-up, the authors recorded whether each patient had a new heart attack, an angioplasty, bypass surgery or died of cardiac causes. We combine these into a single outcome, `any event`.
 
 Before the test, each patient's medical history was recorded: **hypertension**, **diabetes**, **smoking**, **prior heart attack**, **prior angioplasty** and **prior bypass surgery**. Established heart disease and cardiovascular risk factors are plausibly linked to more future events.
 
-So, firstly, it is sensible to ask oneself, is a patient's prior history associated with having a cardiac event within one year of the stress test?
+Is a patient's prior history associated with having a cardiac event within one year of the stress test?
 
 ### 1.2 Data preparation
 
-Despite the data has been already cleaned up, it is sensible to simplify the data set to the variables which are planned to be used.
+The data is already cleaned. So now, it is sensible to simplify the data set to the variables which are planned to be used.
 
 ```{r}
-MedicalHData <- stressEcho |> 
-  select(AnyEvent, RecentMyocardialInfarction, RecentAngioplasty,
-         RecentBypassSurgery, death, HypertensionHistory,
-         DiabetesHistory, SmokingHistory, MyocardialInfarctionHistory,
-         AngioplastyHistory, BypassSurgeryHistory, age, gender)
+medical_history <- stress_echo |> 
+  select(AnyEvent, HypertensionHistory,DiabetesHistory, SmokingHistory, MyocardialInfarctionHistory, AngioplastyHistory, BypassSurgeryHistory, age, gender)
 ```
 
 `BurdenScore` variable is created. It will consist on a score given to each patient depending on the their clinical history (Scores go from 0 to 6). Smoking history is divided in three categories: `non-smokers`, `moderate` and `heavy`. For the purpose of our analysis, we are simplifying to `non-smokers` and `smokers`.
 
 ```{r}
-MedicalHData <- MedicalHData |>
+medical_history <- medical_history |>
   mutate(
       HypertensionHistory = case_when(HypertensionHistory == "yes" ~ 1,
                                       HypertensionHistory == "no" ~ 0),
@@ -65,7 +71,7 @@ MedicalHData <- MedicalHData |>
 Only essential columns are chosen, data is pivoted longer for facilitating the summary of the whole data set. Three new variables are added to the data set: `n`, being the total number of occurrences for each history condition, `Events`, being the sum of patients having a cardiac event of any type during follow-up and `EventRate`, being the percentage of patients who have suffered cardiac events per clininal history.
 
 ```{r}
-MedicalHLong <- MedicalHData |>
+medical_history_long <- medical_history |>
   select(
     c(HypertensionHistory, DiabetesHistory, AngioplastyHistory, BypassSurgeryHistory,
       MyocardialInfarctionHistory, SmokingHistory, AnyEvent)
@@ -90,21 +96,21 @@ MedicalHLong <- MedicalHData |>
     )
   )
 
-MedicalHLong
+medical_history_long
 ```
 
 ```{r}
-MeanAnyEvent <- MedicalHData |> 
+overall_rate <- medical_history |> 
   summarise(
     mean(AnyEvent) * 100
   )
 
-EventRatesPerClinicalHPlot <- ggplot(data=MedicalHLong,
+event_rates_plot <- ggplot(data=medical_history_long,
                                      aes(x = History,
                                          y = EventRate,
                                          fill = HistoryStatus)) +
   geom_col(position = "dodge") +
-  geom_hline(yintercept = pull(MeanAnyEvent),
+  geom_hline(yintercept = pull(overall_rate),
              linetype = "dashed") +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 25,
@@ -115,7 +121,7 @@ EventRatesPerClinicalHPlot <- ggplot(data=MedicalHLong,
        y = "Event rate (%)", 
        title = "Event rates in patients with previous medical history",
        subtitle = "dashed line = overall rate (15.95%)",
-       fill = "HistoryStatus"
+       fill = "History Status"
        ) +
   scale_fill_manual(values = pnw_palette(name = "Starfish",
                                          n = 2))+
@@ -123,14 +129,17 @@ EventRatesPerClinicalHPlot <- ggplot(data=MedicalHLong,
                               "BypassSurgeryHistory" = "Bypass surgery",
                               "DiabetesHistory" = "Diabetes",
                               "HypertensionHistory" = "Hypertension", 
-                              "MyocardialInfarctionHistory" = "Myocardical infraction",
+                              "MyocardialInfarctionHistory" = "Myocardial infarction",
                               "SmokingHistory" = "Smoking"))
 
 
-ggsave(filename = here("results/01_EventRatesPerClinicalHPlot.png"),
-       plot = EventRatesPerClinicalHPlot)
+ggsave(filename = here("results/01_event_rates_plot.png"),
+       plot = event_rates_plot,
+       width = 9, height = 4.5,
+       units = "in", dpi = 300,
+       bg = "white")
 
-EventRatesPerClinicalHPlot
+event_rates_plot
 ```
 
 #### 1.3.2 Does more history burden increase the probability of an event occurring?
@@ -138,7 +147,7 @@ EventRatesPerClinicalHPlot
 A new subset is created. This time, `BurdenScore` variable is added to the selected subset to know if the accumulation of history factor along the follow-up increases the event rate. If four or more history factors, we accumulate them in an united category `4+` since few patients have many factors.
 
 ```{r}
-BurdenScoreData <- MedicalHData |>
+burden_data <- medical_history |>
   select(
     c(BurdenScore, HypertensionHistory, DiabetesHistory, AngioplastyHistory,
       BypassSurgeryHistory, MyocardialInfarctionHistory, SmokingHistory, AnyEvent)
@@ -157,13 +166,13 @@ BurdenScoreData <- MedicalHData |>
     EventRate = (events/n)*100,
   )
 
-BurdenScoreData
+burden_data
 ```
 
 ```{r}
-BurdenScorePlot <- ggplot(data=BurdenScoreData, aes(x = BurdenScore, y = EventRate)) +
+burden_plot <- ggplot(data=burden_data, aes(x = BurdenScore, y = EventRate)) +
   geom_col(fill=pnw_palette(name = "Starfish", n=1)) +
-  geom_hline(yintercept = as.numeric(MeanAnyEvent), linetype = "dashed") +
+  geom_hline(yintercept = as.numeric(overall_rate), linetype = "dashed") +
   theme_minimal() +
   theme(plot.title = element_text(hjust = 0.5),
         plot.subtitle = element_text(hjust = 0.5)) +
@@ -172,10 +181,13 @@ BurdenScorePlot <- ggplot(data=BurdenScoreData, aes(x = BurdenScore, y = EventRa
        title = "Event rates in patients with accumulative history",
        subtitle = "dashed line = overall rate (15.95%)")
 
-ggsave(filename = here("results/01_BurdenScorePlot.png"),
-       plot = BurdenScorePlot)
+ggsave(filename = here("results/01_burden_plot.png"),
+       plot = burden_plot,
+       width = 9, height = 4.5,
+       units = "in", dpi = 300,
+       bg="white")
 
-BurdenScorePlot
+burden_plot
 ```
 
 #### 1.3.3 Which variable has more effect on the occurrence of any cardiac event?
@@ -183,16 +195,17 @@ BurdenScorePlot
 A logistic regression model is trained with our data to find out which out of all the variables chosen have a bigger effect on the occurrence of a cardiac event. These findings are presented in a forest plot as well as a data table.
 
 ```{r}
-model <- MedicalHData |> 
-  glm(formula = AnyEvent ~ age + gender + HypertensionHistory + DiabetesHistory + AngioplastyHistory + BypassSurgeryHistory + MyocardialInfarctionHistory + SmokingHistory,
+model <- glm(data = medical_history, formula = AnyEvent ~ age + gender + HypertensionHistory + DiabetesHistory + AngioplastyHistory + BypassSurgeryHistory + MyocardialInfarctionHistory + SmokingHistory,
       family = binomial)
 
-ForestPlotData <- model |>
+forest_data <- model |>
   tidy(conf.int = TRUE,
        exponentiate = TRUE) |> 
   filter(term != "(Intercept)")
+```
 
-ForestPlot <- ggplot(ForestPlotData, 
+```{r}
+forest_plot <- ggplot(forest_data, 
                      mapping = aes(x = estimate,
                                    y = fct_reorder(term, estimate))) +
   geom_vline(xintercept = 1, 
@@ -200,8 +213,8 @@ ForestPlot <- ggplot(ForestPlotData,
   geom_errorbar(mapping = aes(xmin = conf.low,
                               xmax = conf.high),
                 width = 0.2) +
-  geom_point() +
-  scale_x_log10() +
+  geom_point(size = 3) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 3, 4)) +
   theme_minimal() +
   theme(plot.title = element_text(hjust = 0.5)) +
   scale_y_discrete(labels = c("AngioplastyHistory" = "Angioplasty",
@@ -216,9 +229,12 @@ ForestPlot <- ggplot(ForestPlotData,
        y=NULL, 
        title = "Adjusted odds ratios for a cardiac event within one year")
 
-ggsave(filename = here("results/01_ForestPlot.png"),
-       plot = ForestPlot)
+ggsave(filename = here("results/01_forest_plot.png"),
+       plot = forest_plot,
+       width = 9, height = 4.5,
+       units = "in", dpi = 300, 
+       bg = "white")
 
-ForestPlot
-ForestPlotData
+forest_plot
+forest_data
 ```
