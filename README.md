@@ -22,17 +22,6 @@ It can be downloaded directly clicking [here](https://hbiostat.org/data/repo/str
 
 The dataset is **not included in this repository**.
 
-## Setup
- 
-Folder structure in the root of the repository.
-
-   ```text
-   project/
-   ├── data/
-   │   └── _raw/
-   │
-   ├── R/
-   ├── results/
-   └── docs/
-
-   ```
+## AI declaration
+### jamurmur
+Used Claude Sonnet 5.5 for understanding course requirements, project structure and conceptual understanding. Claude gave feedback. Checked course-related information against the course website to ensure all objective of the project were fulfilled. The guidance influenced how I structured my analysis file, read data and exported figures. I remain responsible for the final content.
