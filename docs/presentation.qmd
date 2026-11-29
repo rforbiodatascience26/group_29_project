@@ -22,8 +22,6 @@ incremental: true
 
 - Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
 :::
----
-
 - Question: Is medical story related to cardiac events events?
 - Question: How well does the stress echo identify who will have an event?
 - \[Question D\]
@@ -42,22 +40,29 @@ incremental: true
 :::: {.columns}
 
 ::: {.column width="33%"}
-- Heart rate
-- Blood pressure
-- Dobutamine dose
-- Ejection Fraction
+Heart rate
+
+Blood pressure
+
+Dobutamine dose
+
+Ejection Fraction
 :::
 
 ::: {.column width="33%"}
-- Positive Stress Echocardiogram
-- Cardiac Event History
-- New Cardiac Event
+Positive Stress Echocardiogram
+
+Cardiac Event History
+
+New Cardiac Event
 :::
 
 ::: {.column width="33%"}
-- Age
-- Gender
-- Death
+Age
+
+Gender
+
+Death
 :::
 
 ::::
@@ -65,8 +70,8 @@ incremental: true
 ## Materials and methods
 ### Dataset
 
-```{.r}
-slice_sample(stressEcho, n = 10)
+```{r}
+#
 ```
 
 ## Materials and methods

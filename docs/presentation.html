@@ -238,9 +238,6 @@ Vera
 <li class="fragment"><p>Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.</p></li>
 <li class="fragment"><p>Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.</p></li>
 </ul>
-</section>
-<section class="slide level2">
-
 <ul>
 <li class="fragment">Question: Is medical story related to cardiac events events?</li>
 <li class="fragment">Question: How well does the stress echo identify who will have an event?</li>
@@ -261,45 +258,38 @@ Vera
 <h3 id="variables-measured">Variables measured</h3>
 <div class="columns">
 <div class="column" style="width:33%;">
-<ul>
-<li class="fragment">Heart rate</li>
-<li class="fragment">Blood pressure</li>
-<li class="fragment">Dobutamine dose</li>
-<li class="fragment">Ejection Fraction</li>
-</ul>
+<p>Heart rate</p>
+<p>Blood pressure</p>
+<p>Dobutamine dose</p>
+<p>Ejection Fraction</p>
 </div><div class="column" style="width:33%;">
-<ul>
-<li class="fragment">Positive Stress Echocardiogram</li>
-<li class="fragment">Cardiac Event History</li>
-<li class="fragment">New Cardiac Event</li>
-</ul>
+<p>Positive Stress Echocardiogram</p>
+<p>Cardiac Event History</p>
+<p>New Cardiac Event</p>
 </div><div class="column" style="width:33%;">
-<ul>
-<li class="fragment">Age</li>
-<li class="fragment">Gender</li>
-<li class="fragment">Death</li>
-</ul>
+<p>Age</p>
+<p>Gender</p>
+<p>Death</p>
 </div></div>
 </section>
 <section id="materials-and-methods-2" class="slide level2">
 <h2>Materials and methods</h2>
 <h3 id="dataset-1">Dataset</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="fu">slice_sample</span>(stressEcho, <span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="materials-and-methods-3" class="slide level2">
 <h2>Materials and methods</h2>
 <h3 id="data-wrangling">Data wrangling</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-line-numbers="|2|3-5|6-11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>stressEcho <span class="ot">&lt;-</span> stressEcho <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href=""></a>  <span class="fu">select</span>(<span class="sc">-</span>...<span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href=""></a>  <span class="fu">rename</span>(</span>
-<span id="cb2-4"><a href=""></a>    <span class="st">"BasalHeartRate(bpm)"</span> <span class="ot">=</span> <span class="st">"bhr"</span></span>
-<span id="cb2-5"><a href=""></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-6"><a href=""></a>  <span class="fu">mutate</span>(</span>
-<span id="cb2-7"><a href=""></a>    <span class="at">chestpain =</span> <span class="fu">case_when</span>(</span>
-<span id="cb2-8"><a href=""></a>      chestpain <span class="sc">==</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"no"</span>,</span>
-<span id="cb2-9"><a href=""></a>      chestpain <span class="sc">==</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">"yes"</span></span>
-<span id="cb2-10"><a href=""></a>    )</span>
-<span id="cb2-11"><a href=""></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers="|2|3-5|6-11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>stressEcho <span class="ot">&lt;-</span> stressEcho <span class="sc">|&gt;</span></span>
+<span id="cb1-2"><a href=""></a>  <span class="fu">select</span>(<span class="sc">-</span>...<span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href=""></a>  <span class="fu">rename</span>(</span>
+<span id="cb1-4"><a href=""></a>    <span class="st">"BasalHeartRate(bpm)"</span> <span class="ot">=</span> <span class="st">"bhr"</span></span>
+<span id="cb1-5"><a href=""></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href=""></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-7"><a href=""></a>    <span class="at">chestpain =</span> <span class="fu">case_when</span>(</span>
+<span id="cb1-8"><a href=""></a>      chestpain <span class="sc">==</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"no"</span>,</span>
+<span id="cb1-9"><a href=""></a>      chestpain <span class="sc">==</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">"yes"</span></span>
+<span id="cb1-10"><a href=""></a>    )</span>
+<span id="cb1-11"><a href=""></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>[Workflow in one sentence: load, clean, augment, analyse]</p>
 </section>
 <section id="event-rates-are-higher-with-more-medical-history" class="slide level2">
@@ -568,6 +558,44 @@ Vera
         ]
       });
     </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
