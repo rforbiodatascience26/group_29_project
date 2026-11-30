@@ -3,7 +3,7 @@ title: "Factors associated with cardiac events after dobutamine stress echocardi
 subtitle: "R for Biodata Science"
 author:
   - name: "Daniel Cifuentes Garcia"
-  - name: "Eliza"
+  - name: "Diana Eliza Manoliu"
   - name: "Sara Townsend Escalante"
   - name: "Jose Antonio Muriel Muriel"
   - name: "Vera Vecherskaia"
@@ -25,7 +25,7 @@ incremental: true
 
 -   Question 1: Is medical story related to cardiac events events?
 -   Question 2: How well does the stress echo identify who will have an event?
--   Question 3: Heart rate does not change much with the factors studied, such as age, sex or diabetes.
+-   Question 3: How does ejection fraction change during dobutamine stress?
 -   Question 4: Does the heart rate response depend on age, sex and diabetes?
 
 ## Materials and methods
@@ -162,25 +162,61 @@ Event rates rose with the number of history factors.
 
 Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
+## How well does the stress echo identify who will have an event?
+
+![](../results/06_matrix.png){.nostretch fig-align="center" width="500"}
+
+Confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches
+
 ## **Stress echo is highly correlated with having an event**
 
-![Stress Echo is the strongest event predictor](images/06_plot.png)\[One result sentence\]
+![](../results/06_barplot.png){.nostretch fig-align="center" width="500"}
 
-## \[Person D: dobutamine finding\]
+Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event and agrees with the findings described in the plot.
 
-\[Figure\]
+## EF response in relation to cardiac events
 
-\[One result sentence\]
+:::::: columns
+::: {.column width="50%"}
+![](../results/07_scatter_plot.png){.d-plot}
 
-## \[Person D: dobutamine comparison\]
+::: {.d-caption}
+EF increased in 94.1% of patients (mean increase: 9.64 percentage points).
+:::
+:::
 
-\[Figure\]
+::: {.column width="50%"}
+![](../results/07_event_boxplot.png){.d-plot}
 
-\[One result sentence\]
+::: {.d-caption}
+Patients with subsequent events had a smaller mean increase (7.74 vs 10.00 percentage points, p < 0.001).
+:::
+:::
+::::::
+
+## Factors associated with EF response
+
+:::::: columns
+::: {.column width="50%"}
+![](../results/07_forest_plot.png){.d-plot}
+
+::: {.d-caption}
+No significant predictors (overall model p = 0.126).
+:::
+:::
+
+::: {.column width="50%"}
+![](../results/07_qq_plot.png){.d-plot}
+
+::: {.d-caption}
+Some deviations from normality were visible at the ends.
+:::
+:::
+::::::
 
 ## Does heart rate response depend on age and sex?
 
-![](../results/04_maxhr_vs_age_coloured_by_sex.png){.nostretch fig-align="center" width="900"}
+![](../results/08_maxhr_vs_age_coloured_by_sex.png){.nostretch fig-align="center" width="900"}
 
 Linear regression of maximum heart rate on age, sex and diabetes: only age showed a (small) association, about 0.2 bpm per year.
 
@@ -196,8 +232,8 @@ We compared event rates between the two groups: no clear difference (p = 0.46), 
 ## Discussion and conclusion
 
 ::: incremental
--   Question 1. The accumulation of clinical histories increase the probability of cardiac events. And there seem to be an association between MI, hypertension and diabetes to the occurrence of them.
--   Question 2.
--   Question 3. 
--   Question 4. Heart rate does not change much with the factors studied, such as age, sex or diabetes.
+-   Question 1: Is medical story related to cardiac events events?
+-   Question 2: How well does the stress echo identify who will have an event?
+-   Question 3: How does ejection fraction change during dobutamine stress?
+-   Question 4: Does the heart rate response depend on age, sex and diabetes?
 :::

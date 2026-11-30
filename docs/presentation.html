@@ -11,7 +11,7 @@
   <meta name="generator" content="quarto-1.5.57">
 
   <meta name="author" content="Daniel Cifuentes Garcia">
-  <meta name="author" content="Eliza">
+  <meta name="author" content="Diana Eliza Manoliu">
   <meta name="author" content="Sara Townsend Escalante">
   <meta name="author" content="Jose Antonio Muriel Muriel">
   <meta name="author" content="Vera Vecherskaia">
@@ -406,7 +406,7 @@ Daniel Cifuentes Garcia
 </div>
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Eliza 
+Diana Eliza Manoliu 
 </div>
 </div>
 <div class="quarto-title-author">
@@ -438,7 +438,7 @@ Vera Vecherskaia
 <ul>
 <li class="fragment">Question 1: Is medical story related to cardiac events events?</li>
 <li class="fragment">Question 2: How well does the stress echo identify who will have an event?</li>
-<li class="fragment">Question 3: Heart rate does not change much with the factors studied, such as age, sex or diabetes.</li>
+<li class="fragment">Question 3: How does ejection fraction change during dobutamine stress?</li>
 <li class="fragment">Question 4: Does the heart rate response depend on age, sex and diabetes?</li>
 </ul>
 </section>
@@ -643,25 +643,59 @@ Vera Vecherskaia
 </div>
 <p>Angioplasty and bypass: higher raw rates, but no clear adjusted association.</p>
 </section>
+<section id="how-well-does-the-stress-echo-identify-who-will-have-an-event" class="slide level2">
+<h2>How well does the stress echo identify who will have an event?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../results/06_matrix.png" class="quarto-figure quarto-figure-center" width="500"></p>
+</figure>
+</div>
+<p>Confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches</p>
+</section>
 <section id="stress-echo-is-highly-correlated-with-having-an-event" class="slide level2">
 <h2><strong>Stress echo is highly correlated with having an event</strong></h2>
-<p><img data-src="images/06_plot.png" alt="Stress Echo is the strongest event predictor">[One result sentence]</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../results/06_barplot.png" class="quarto-figure quarto-figure-center" width="500"></p>
+</figure>
+</div>
+<p>Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event and agrees with the findings described in the plot.</p>
 </section>
-<section id="person-d-dobutamine-finding" class="slide level2">
-<h2>[Person D: dobutamine finding]</h2>
-<p>[Figure]</p>
-<p>[One result sentence]</p>
+<section id="ef-response-in-relation-to-cardiac-events" class="slide level2">
+<h2>EF response in relation to cardiac events</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="../results/07_scatter_plot.png" class="d-plot"></p>
+<div class="d-caption">
+<p>EF increased in 94.1% of patients (mean increase: 9.64 percentage points).</p>
+</div>
+</div><div class="column" style="width:50%;">
+<p><img data-src="../results/07_event_boxplot.png" class="d-plot"></p>
+<div class="d-caption">
+<p>Patients with subsequent events had a smaller mean increase (7.74 vs 10.00 percentage points, p &lt; 0.001).</p>
+</div>
+</div></div>
 </section>
-<section id="person-d-dobutamine-comparison" class="slide level2">
-<h2>[Person D: dobutamine comparison]</h2>
-<p>[Figure]</p>
-<p>[One result sentence]</p>
+<section id="factors-associated-with-ef-response" class="slide level2">
+<h2>Factors associated with EF response</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="../results/07_forest_plot.png" class="d-plot"></p>
+<div class="d-caption">
+<p>No significant predictors (overall model p = 0.126).</p>
+</div>
+</div><div class="column" style="width:50%;">
+<p><img data-src="../results/07_qq_plot.png" class="d-plot"></p>
+<div class="d-caption">
+<p>Some deviations from normality were visible at the ends.</p>
+</div>
+</div></div>
 </section>
 <section id="does-heart-rate-response-depend-on-age-and-sex" class="slide level2">
 <h2>Does heart rate response depend on age and sex?</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="../results/04_maxhr_vs_age_coloured_by_sex.png" class="quarto-figure quarto-figure-center" width="900"></p>
+<p><img data-src="../results/08_maxhr_vs_age_coloured_by_sex.png" class="quarto-figure quarto-figure-center" width="900"></p>
 </figure>
 </div>
 <p>Linear regression of maximum heart rate on age, sex and diabetes: only age showed a (small) association, about 0.2 bpm per year.</p>
@@ -704,10 +738,10 @@ Vera Vecherskaia
 <h2>Discussion and conclusion</h2>
 <div>
 <ul>
-<li class="fragment">Question 1. The accumulation of clinical histories increase the probability of cardiac events. And there seem to be an association between MI, hypertension and diabetes to the occurrence of them.</li>
-<li class="fragment">Question 2.</li>
-<li class="fragment">Question 3.</li>
-<li class="fragment">Question 4. Heart rate does not change much with the factors studied, such as age, sex or diabetes.</li>
+<li class="fragment">Question 1: Is medical story related to cardiac events events?</li>
+<li class="fragment">Question 2: How well does the stress echo identify who will have an event?</li>
+<li class="fragment">Question 3: How does ejection fraction change during dobutamine stress?</li>
+<li class="fragment">Question 4: Does the heart rate response depend on age, sex and diabetes?</li>
 </ul>
 </div>
 <div class="quarto-auto-generated-content">
