@@ -12,7 +12,7 @@
 
 ## Presentation
 
-Presentation found [here]() {ADD IT BEFORE SUBMISSION OF PROJECT}
+Presentation found [here](https://raw.githack.com/rforbiodatascience26/group_29_project/main/docs/presentation.html)
 
 ## Data set
 
