@@ -9,11 +9,11 @@
 <link href="presentation_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.9.38">
 
-  <meta name="author" content="Daniel ‘Cifu’ Garcia">
+  <meta name="author" content="Daniel Cifuentes Garcia">
   <meta name="author" content="Eliza">
-  <meta name="author" content="Sara Tomiseno Escalante">
+  <meta name="author" content="Sara Townsend Escalante">
   <meta name="author" content="Jose Antonio Muriel Muriel">
-  <meta name="author" content="Vera">
+  <meta name="author" content="Vera Vecherskaia">
   <title>Factors associated with cardiac events after dobutamine stress echocardiography</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -206,7 +206,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Daniel ‘Cifu’ Garcia 
+Daniel Cifuentes Garcia 
 </div>
 </div>
 <div class="quarto-title-author">
@@ -216,7 +216,7 @@ Eliza
 </div>
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Sara Tomiseno Escalante 
+Sara Townsend Escalante 
 </div>
 </div>
 <div class="quarto-title-author">
@@ -226,7 +226,7 @@ Jose Antonio Muriel Muriel
 </div>
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Vera 
+Vera Vecherskaia 
 </div>
 </div>
 </div>
@@ -255,26 +255,176 @@ Vera
 </section>
 <section id="materials-and-methods-1" class="slide level2">
 <h2>Materials and methods</h2>
-<h3 id="variables-measured">Variables measured</h3>
+<h3 id="dataset-1">Dataset</h3>
 <div class="columns">
 <div class="column" style="width:33%;">
+<h4 id="ecg-variables">ECG Variables</h4>
 <p>Heart rate</p>
 <p>Blood pressure</p>
-<p>Dobutamine dose</p>
-<p>Ejection Fraction</p>
-</div><div class="column" style="width:33%;">
 <p>Positive Stress Echocardiogram</p>
-<p>Cardiac Event History</p>
-<p>New Cardiac Event</p>
+<p>Dobutamine dose</p>
 </div><div class="column" style="width:33%;">
+<h4 id="cardiac-events">Cardiac Events</h4>
+<p>Myocardial Infaction History</p>
+<p>Angioplasty History</p>
+<p>Hypertension History</p>
+<p>Bypass Surgery History</p>
+<p>Diabetes History</p>
+<p>Recent Cardiac Event</p>
+</div><div class="column" style="width:33%;">
+<h4 id="patient-specific">Patient Specific</h4>
 <p>Age</p>
 <p>Gender</p>
-<p>Death</p>
 </div></div>
 </section>
 <section id="materials-and-methods-2" class="slide level2">
 <h2>Materials and methods</h2>
-<h3 id="dataset-1">Dataset</h3>
+<h3 id="dataset-2">Dataset</h3>
+<div style="font-size: 70%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Heart Rate</th>
+<th style="text-align: right;">Blood Pressure</th>
+<th style="text-align: right;">Dobutamine Dose</th>
+<th style="text-align: left;">Positive Stress</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">no</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output-display">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 21%">
+<col style="width: 17%">
+<col style="width: 15%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hypertension</th>
+<th style="text-align: left;">Diabetes</th>
+<th style="text-align: left;">Bypass Surgery</th>
+<th style="text-align: left;">Angioplasty</th>
+<th style="text-align: left;">Smoking</th>
+<th style="text-align: left;">Prior MI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">non-smoker</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">non-smoker</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">non-smoker</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">non-smoker</td>
+<td style="text-align: left;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">non-smoker</td>
+<td style="text-align: left;">no</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Age</th>
+<th style="text-align: left;">Sex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">85</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">73</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">73</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">57</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34</td>
+<td style="text-align: left;">male</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>First 5 of r nrow(stress_echo) patients; 7 of r ncol(stress_echo) variables.</p>
 </section>
 <section id="materials-and-methods-3" class="slide level2">
 <h2>Materials and methods</h2>
@@ -379,7 +529,7 @@ Vera
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
-'smaller': true,
+'smaller': false,
  
         // Display controls in the bottom right corner
         controls: false,
