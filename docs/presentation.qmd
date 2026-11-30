@@ -18,23 +18,23 @@ incremental: true
 ## Introduction
 
 ::: incremental
--   Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.
+- Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.
 
--   Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
+- Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
 :::
 
--   Question: Is medical story related to cardiac events events?
--   Question: How well does the stress echo identify who will have an event?
--   \[Question D\]
--   \[Question E\]
+- Question: Is medical story related to cardiac events events?
+- Question: How well does the stress echo identify who will have an event?
+- \[Question D\]
+- \[Question E\]
 
 ## Materials and methods
 
 ### Dataset
 
 ::: incremental
--   Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
--   31 variables measured in 558 patients
+- Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
+- 31 variables measured in 558 patients
 :::
 
 ## Materials and methods
@@ -98,7 +98,7 @@ stress_echo <- read_tsv(file = here("data/_raw/0_clean_data.tsv"))
 #| echo: false
 stress_echo |>
   select("BasalHeartRate(bpm)", "BasalBloodPressure(mmHg)", "DobutamineDose(mg)", PositiveStress) |>
-  slice_head(n=5) |>
+  slice_head(n=4) |>
     rename("Heart Rate" = "BasalHeartRate(bpm)",
            "Blood Pressure" = "BasalBloodPressure(mmHg)",
            "Dobutamine Dose" = "DobutamineDose(mg)",
@@ -107,7 +107,7 @@ stress_echo |>
 stress_echo |>
   select(HypertensionHistory, DiabetesHistory, BypassSurgeryHistory, AngioplastyHistory,
          SmokingHistory, MyocardialInfarctionHistory) |>
-  slice_head(n=5) |>
+  slice_head(n=4) |>
     rename("Hypertension" = "HypertensionHistory",
          "Diabetes" = "DiabetesHistory",
          "Smoking" = "SmokingHistory",
@@ -117,7 +117,7 @@ stress_echo |>
   knitr::kable()
 stress_echo |>
   select(age, gender) |>
-  slice_head(n = 5) |>
+  slice_head(n = 4) |>
     rename("Age" = "age",
           "Sex" = "gender") |>
   knitr::kable()
@@ -199,13 +199,11 @@ Linear regression of maximum heart rate on age, sex and diabetes: only age showe
 
 We compared event rates between the two groups: no clear difference (p = 0.46), and with only 89 events a moderate one cannot be ruled out.
 
-
-
 ## Discussion and conclusion
 
 ::: incremental
--   \[Main answer across the four questions\]
--   \[Limitations: observational data, number of events\]
--   \[Data quality issues and how they were handled\]
--   \[Take-home message\]
+- \[Main answer across the four questions\]
+- \[Limitations: observational data, number of events\]
+- \[Data quality issues and how they were handled\]
+- \[Take-home message\]
 :::
