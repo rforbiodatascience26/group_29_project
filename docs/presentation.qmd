@@ -18,23 +18,23 @@ incremental: true
 ## Introduction
 
 ::: incremental
--   Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.
+- Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.
 
--   Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
+- Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
 :::
 
--   Question 1: Is medical story related to cardiac events events?
--   Question 2: How well does the stress echo identify who will have an event?
--   Question 3: How does ejection fraction change during dobutamine stress?
--   Question 4: Does the heart rate response depend on age, sex and diabetes?
+- Question 1: Is medical story related to cardiac events events?
+- Question 2: How well does the stress echo identify who will have an event?
+- Question 3: How does ejection fraction change during dobutamine stress?
+- Question 4: Does the heart rate response depend on age, sex and diabetes?
 
 ## Materials and methods
 
 ### Dataset
 
 ::: incremental
--   Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
--   31 variables measured in 558 patients
+- Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
+- 31 variables measured in 558 patients
 :::
 
 ## Materials and methods
@@ -166,53 +166,53 @@ Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
 ![](../results/06_matrix.png){.nostretch fig-align="center" width="500"}
 
-Confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches
+Confusion matrix. Diagonal elements are what the matches between any_event and posSE, off-diagonal are mismatches
 
 ## **Stress echo is highly correlated with having an event**
 
 ![](../results/06_barplot.png){.nostretch fig-align="center" width="500"}
 
-Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event and agrees with the findings described in the plot.
+Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event.
 
 ## EF response in relation to cardiac events
 
-:::::: columns
-::: {.column width="50%"}
+::::::: columns
+:::: {.column width="50%"}
 ![](../results/07_scatter_plot.png){.d-plot}
 
-::: {.d-caption}
+::: d-caption
 EF increased in 94.1% of patients (mean increase: 9.64 percentage points).
 :::
-:::
+::::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
 ![](../results/07_event_boxplot.png){.d-plot}
 
-::: {.d-caption}
-Patients with subsequent events had a smaller mean increase (7.74 vs 10.00 percentage points, p < 0.001).
+::: d-caption
+Patients with subsequent events had a smaller mean increase (7.74 vs 10.00 percentage points, p \< 0.001).
 :::
-:::
-::::::
+::::
+:::::::
 
 ## Factors associated with EF response
 
-:::::: columns
-::: {.column width="50%"}
+::::::: columns
+:::: {.column width="50%"}
 ![](../results/07_forest_plot.png){.d-plot}
 
-::: {.d-caption}
+::: d-caption
 No significant predictors (overall model p = 0.126).
 :::
-:::
+::::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
 ![](../results/07_qq_plot.png){.d-plot}
 
-::: {.d-caption}
+::: d-caption
 Some deviations from normality were visible at the ends.
 :::
-:::
-::::::
+::::
+:::::::
 
 ## Does heart rate response depend on age and sex?
 
@@ -232,8 +232,8 @@ We compared event rates between the two groups: no clear difference (p = 0.46), 
 ## Discussion and conclusion
 
 ::: incremental
--   Question 1: Is medical story related to cardiac events events?
--   Question 2: How well does the stress echo identify who will have an event?
--   Question 3: How does ejection fraction change during dobutamine stress?
--   Question 4: Does the heart rate response depend on age, sex and diabetes?
+- Question 1: Is medical story related to cardiac events events?
+- Question 2: How well does the stress echo identify who will have an event?
+- Question 3: How does ejection fraction change during dobutamine stress?
+- Question 4: Does the heart rate response depend on age, sex and diabetes?
 :::
