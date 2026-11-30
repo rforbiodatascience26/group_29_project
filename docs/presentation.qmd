@@ -2,7 +2,7 @@
 title: "Factors associated with cardiac events after dobutamine stress echocardiography"
 subtitle: "R for Biodata Science"
 author:
-  - name: "Daniel 'Cifu' Garcia"
+  - name: "Daniel Cifuentes García"
   - name: "Eliza"
   - name: "Sara Tomiseno Escalante"
   - name: "Jose Antonio Muriel Muriel"
@@ -17,28 +17,32 @@ incremental: true
 ---
 
 ## Introduction
-::: incremental
-- Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.
 
-- Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
+::: incremental
+-   Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.
+
+-   Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
 :::
-- Question: Is medical story related to cardiac events events?
-- Question: How well does the stress echo identify who will have an event?
-- \[Question D\]
-- \[Question E\]
+
+-   Question: Is medical story related to cardiac events events?
+-   Question: How well does the stress echo identify who will have an event?
+-   \[Question D\]
+-   \[Question E\]
 
 ## Materials and methods
+
 ### Dataset
 
 ::: incremental
-- Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
-- 31 variables measured in 558 patients
+-   Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
+-   31 variables measured in 558 patients
 :::
 
 ## Materials and methods
-### Variables measured
-:::: {.columns}
 
+### Variables measured
+
+:::::: columns
 ::: {.column width="33%"}
 Heart rate
 
@@ -64,10 +68,10 @@ Gender
 
 Death
 :::
-
-::::
+::::::
 
 ## Materials and methods
+
 ### Dataset
 
 ```{r}
@@ -75,6 +79,7 @@ Death
 ```
 
 ## Materials and methods
+
 ### Data wrangling
 
 ``` {.r code-line-numbers="|2|3-5|6-11"}
@@ -131,17 +136,26 @@ Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
 \[One result sentence\]
 
-## \[Person E: age, sex and other factors\]
+## Does heart rate response depend on age and sex?
 
-\[Figure\]
+![](../results/04_maxhr_vs_age_coloured_by_sex.png){.nostretch fig-align="center" width="900"}
 
-\[One result sentence\]
+Linear regression of maximum heart rate on age, sex and diabetes: only age showed a (small) association, about 0.2 bpm per year.
+
+## Does reaching the target heart rate change the event rate?
+
+| Target heart rate (≥ 85% of predicted) | Patients | Events | Event rate |
+|:---------------------------------------|---------:|-------:|-----------:|
+| Not reached                            |      373 |     63 |      16.9% |
+| Reached                                |      185 |     26 |      14.1% |
+
+We compared event rates between the two groups: no clear difference (p = 0.46), and with only 89 events a moderate one cannot be ruled out.
 
 ## Discussion and conclusion
 
 ::: incremental
-- \[Main answer across the four questions\]
-- \[Limitations: observational data, number of events\]
-- \[Data quality issues and how they were handled\]
-- \[Take-home message\]
+-   \[Main answer across the four questions\]
+-   \[Limitations: observational data, number of events\]
+-   \[Data quality issues and how they were handled\]
+-   \[Take-home message\]
 :::
