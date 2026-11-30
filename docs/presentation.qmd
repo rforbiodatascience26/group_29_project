@@ -89,7 +89,7 @@ Gender
 library("tidyverse")
 library("here")
 
-stress_echo <- read_tsv(file = here("data/_raw/0_clean_data.tsv"))
+stress_echo <- read_tsv(file = here("data/0_clean_data.tsv"))
 
 ```
 
@@ -198,8 +198,6 @@ Linear regression of maximum heart rate on age, sex and diabetes: only age showe
 | Reached                                |      185 |     26 |      14.1% |
 
 We compared event rates between the two groups: no clear difference (p = 0.46), and with only 89 events a moderate one cannot be ruled out.
-
-
 
 ## Discussion and conclusion
 
