@@ -21,34 +21,32 @@ We want to test the hypothesis that a stress echo response correlates with event
 First, we define the variable we are trying to explain (AnyEvent) and the variables of the stress echo test that may or may now have predictive power, and make a subset of the data with them
 
 ```{r}
-new <- stressEcho %>%
-  select(
-    AnyEvent, PositiveStress, ECGDiagnosis, WallMotionAbnormality, chestpain,
-    HypertensionHistory, DiabetesHistory, SmokingHistory,
-    MyocardialInfarctionHistory, AngioplastyHistory, BypassSurgeryHistory
-  ) %>%
+new <- stressEcho |>
+  select(AnyEvent, PositiveStress, ECGDiagnosis, WallMotionAbnormality, chestpain,
+         HypertensionHistory, DiabetesHistory, SmokingHistory, MyocardialInfarctionHistory,
+         AngioplastyHistory,BypassSurgeryHistory) |>
   mutate(
-    any_event    = if_else(AnyEvent == "yes", 1, 0),
-    posSE        = if_else(PositiveStress == "yes", 1, 0),
-    restwma      = if_else(WallMotionAbnormality == "yes", 1, 0),
+    any_event = if_else(AnyEvent == "yes", 1, 0),
+    posSE = if_else(PositiveStress == "yes", 1, 0),
+    restwma = if_else(WallMotionAbnormality == "yes", 1, 0),
     chestpain_bn = if_else(chestpain == "yes", 1, 0),
     abnormal_ecg = if_else(as.character(ECGDiagnosis) %in% c("normal", "0"), 0, 1)
   )
+
 new
+
+stressEcho |> count(ECGDiagnosis)
+
 ```
 
 ```{r}
-stressEcho %>% count(ECGDiagnosis)
-```
-
-```{r}
-stressEcho %>% count(SmokingHistory)
+stressEcho |> count(SmokingHistory)
 ```
 
 Define the tests (posSE, abnormal ecg, restwma, chestpain) and the outcome (any_event).
 
 ```{r}
-new <- new %>%
+new <- new |> 
   mutate(
     any_event = if_else((AnyEvent) == "yes", 1, 0),
     posSE     = if_else((PositiveStress) == "yes", 1, 0)
@@ -64,15 +62,15 @@ summary(mod_logit)
 ```
 
 ```{r}
-metrics_table <- new %>%
-  select(any_event, posSE, abnormal_ecg, restwma, chestpain_bn) %>%
+metrics_table <- new |>
+  select(any_event, posSE, abnormal_ecg, restwma, chestpain_bn) |>
   pivot_longer(
     cols = c(posSE, abnormal_ecg, restwma, chestpain_bn),
     names_to = "test",
     values_to = "test_pos"
-  ) %>%
-  count(test, test_pos, any_event) %>%
-  group_by(test) %>%
+  ) |>
+  count(test, test_pos, any_event) |>
+  group_by(test) |>
   summarise(
     TP = sum(n[test_pos == 1 & any_event == 1]),
     FP = sum(n[test_pos == 1 & any_event == 0]),
@@ -83,7 +81,7 @@ metrics_table <- new %>%
     PPV         = TP / (TP + FP),
     NPV         = TN / (TN + FN),
     .groups = "drop"
-  ) %>%
+  ) |>
   mutate(
     test = recode(
       test,
@@ -101,13 +99,13 @@ print(metrics_table)
 **Plotting**
 
 ```{r}
-plot_df <- metrics_table %>%
-  select(test, Sensitivity, Specificity, PPV, NPV) %>%
+plot_df <- metrics_table |>
+  select(test, Sensitivity, Specificity, PPV, NPV) |>
   pivot_longer(
     cols = c(Sensitivity, Specificity, PPV, NPV),
     names_to = "metric",
     values_to = "value"
-  ) %>%
+  ) |>
   mutate(metric = factor(metric, levels = c("Sensitivity", "Specificity", "PPV", "NPV")))
 ```
 
