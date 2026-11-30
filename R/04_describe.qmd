@@ -1,0 +1,140 @@
+---
+title: "04_describe"
+format: html
+---
+
+```{r}
+library("tidyverse")
+library("here")
+```
+
+```{r}
+new <- read_tsv(file = here("data/03_dat_aug.tsv"))
+new |>
+  group_by(Gender == 'male') |>
+  summarize(mean(Age),
+            min(Age),
+            max(Age))
+```
+
+The average age for male (67.8) and female (67.0) patients is not significantly different. There is slightly more scope in representation in age for female patients than there is in male patients.
+
+```{r}
+new |>
+  count(SmokingHistory)
+new |>
+  count(HypertensionHistory)
+new |>
+  count(DiabetesHistory)
+new |>
+  count(MyocardialInfarctionHistory)
+new |>
+  count(AngioplastyHistory)
+new |>
+  count(BypassSurgeryHistory)
+```
+
+Looking at patient history, there are almost equal amount of patients that report either heavy or moderate smoking (260 total) than non-smokers (298).
+
+For myocardial infarction, angioplasty and bypass surgery history, a great majority report not having such history. There is higher balance in reports for diabetes history, and more patients reported having hypertension history than not.
+
+```{r}
+new |>
+  count(PositiveStress)
+new |>
+  count(WallMotionAbnormality)
+new |>
+  count(Chestpain)
+new |>
+  count(ECGDiagnosis)
+```
+
+136 patients presented Positive Stress, 257 presented Wall Motion abnormality, 172 reported chestpain, and 71 were diagnosed with MI in the ECG.
+
+```{r}
+new |>
+  count(EF_response)
+```
+
+The effect of dobutamine on ejection fraction was recorded and compared, where it was determined that the main response was an increase.
+
+Let's calculate the event rate using two different approaches:
+
+```{r}
+nrow(new)
+```
+
+```{r}
+new |>
+  count(AnyEvent)
+```
+
+Only 89 patients have events out of 558 patients we have in total.
+
+That means that the even rate is approximately 16%
+
+```{r}
+event_rate <- new |> 
+  pull(any_event) |> 
+  mean()
+event_rate
+```
+
+That value can also be found via mean function.
+
+```{r}
+# summary statistics
+new |>
+  summarise(
+    Number_of_patients = n(),
+    Mean_change = mean(EF_change, na.rm = TRUE),
+    Median_change = median(EF_change, na.rm = TRUE),
+    SD_change = sd(EF_change, na.rm = TRUE),
+    Minimum = min(EF_change, na.rm = TRUE),
+    Maximum = max(EF_change, na.rm = TRUE)
+  )
+```
+
+Notes on summary statistics: The mean and median EF change values indicate that the typical patient experienced an increase of approx. 10 percentage points in EF during dobutamine stimulation. Their relatively similar values suggest that the overall average is reasonably representative of the typical change. The remaining statistics, however, show that the individual responses varied considerably.
+
+2.  **Summaries by gender, diabetes, hypertension**
+
+Before fitting the regression, we describe the maximum heart rate and the percentage of the predicted maximum by gender, diabetes and hypertension.
+
+```{r}
+summary_gender <- new |> 
+  group_by(Gender) |> 
+  summarise(n = n(),
+            mean_maxhr = mean(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            sd_maxhr = sd(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            mean_pctMphr = mean(`MaxPredictedHeartRate(percent)`, na.rm = TRUE),
+            sd_pctMphr = sd(`MaxPredictedHeartRate(percent)`, na.rm = TRUE))
+
+summary_diabetes <- new |> 
+  group_by(`DiabetesHistory`) |> 
+  summarise(n = n(),
+            mean_maxhr = mean(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            sd_maxhr = sd(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            mean_pctMphr = mean(`MaxPredictedHeartRate(percent)`, na.rm = TRUE),
+            sd_pctMphr = sd(`MaxPredictedHeartRate(percent)`, na.rm = TRUE))
+
+
+summary_hypertension <-new |> 
+  group_by(`HypertensionHistory`) |> 
+  summarise(n = n(),
+            mean_maxhr = mean(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            sd_maxhr = sd(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            mean_pctMphr = mean(`MaxPredictedHeartRate(percent)`, na.rm = TRUE),
+            sd_pctMphr = sd(`MaxPredictedHeartRate(percent)`, na.rm = TRUE))
+
+write_tsv(summary_gender, here("results", "04_summary_gender.tsv"))
+write_tsv(summary_diabetes, here("results", "04_summary_diabetes.tsv"))
+write_tsv(summary_hypertension, here("results", "04_summary_hypertension.tsv"))
+
+summary_gender
+summary_diabetes
+summary_hypertension
+
+```
+
+Maximum heart rate was almost the same in women and men, and only slightly higher (about 2 bpm) in patients with diabetes. Patients with hypertension reached a lower maximum heart rate than those without (about 116 vs 127 bpm).

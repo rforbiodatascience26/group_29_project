@@ -1,0 +1,16 @@
+---
+title: "00_all"
+format: html
+---
+
+```{r}
+library(knitr)
+source(knitr::purl("01_load.qmd"))
+source(knitr::purl("02_clean.qmd"))
+source(knitr::purl("03_augment.qmd"))
+source(knitr::purl("04_describe.qmd"))
+source(knitr::purl("05_analysis_1.qmd"))
+source(knitr::purl("06_analysis_2.qmd"))
+source(knitr::purl("07_analysis_3.qmd"))
+source(knitr::purl("08_analysis_4.qmd"))
+```
