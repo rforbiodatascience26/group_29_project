@@ -111,12 +111,21 @@ broom::tidy(model_hr, conf.int = TRUE)
 I use a 85% threshold, because is the typical criteria in this kind of studies.
 
 ```{r}
-new_stressEcho <- stressEcho |> 
-  mutate(indicates = case_when(pctMphr >= 85 ~ 'Reached',
+stressEcho <- stressEcho |> 
+  mutate(target_hr = case_when(pctMphr >= 85 ~ 'Reached',
                              pctMphr < 85 ~ 'Not reached'))
 
-event_group <- new_stressEcho |> 
-  group_by(indicates) |> 
-  summarise(n = n())  
+stressEcho |> 
+  count(target_hr)
+
+event_group <- stressEcho |> 
+  group_by(target_hr) |> 
+  summarise(n = n(),
+            events = sum(any.event),
+            event_rate = mean(any.event))
+event_group
+
+prop.test(event_group$events, event_group$n)
 ```
+
 
