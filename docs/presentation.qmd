@@ -2,16 +2,15 @@
 title: "Factors associated with cardiac events after dobutamine stress echocardiography"
 subtitle: "R for Biodata Science"
 author:
-  - name: "Daniel Cifuentes García"
+  - name: "Daniel Cifuentes Garcia"
   - name: "Eliza"
-  - name: "Sara Tomiseno Escalante"
+  - name: "Sara Townsend Escalante"
   - name: "Jose Antonio Muriel Muriel"
-  - name: "Vera"
+  - name: "Vera Vecherskaia"
 format:
   revealjs:
     theme: [default, presentation_theme.scss]
     slide-number: true
-    smaller: true
 editor: visual
 incremental: true
 ---
@@ -40,33 +39,43 @@ incremental: true
 
 ## Materials and methods
 
-### Variables measured
+### Dataset
 
 :::::: columns
 ::: {.column width="33%"}
+#### ECG Variables
+
 Heart rate
 
 Blood pressure
 
-Dobutamine dose
-
-Ejection Fraction
-:::
-
-::: {.column width="33%"}
 Positive Stress Echocardiogram
 
-Cardiac Event History
-
-New Cardiac Event
+Dobutamine dose
 :::
 
 ::: {.column width="33%"}
+#### Cardiac Events
+
+Myocardial Infaction History
+
+Angioplasty History
+
+Hypertension History
+
+Bypass Surgery History
+
+Diabetes History
+
+Recent Cardiac Event
+:::
+
+::: {.column width="33%"}
+#### Patient Specific
+
 Age
 
 Gender
-
-Death
 :::
 ::::::
 
@@ -75,8 +84,47 @@ Death
 ### Dataset
 
 ```{r}
-#
+#| echo: false
+#| message: false
+library("tidyverse")
+library("here")
+
+stress_echo <- read_tsv(file = here("data/_raw/0_clean_data.tsv"))
+
 ```
+
+::: {style="font-size: 70%;"}
+```{r}
+#| echo: false
+stress_echo |>
+  select("BasalHeartRate(bpm)", "BasalBloodPressure(mmHg)", "DobutamineDose(mg)", PositiveStress) |>
+  slice_head(n=5) |>
+    rename("Heart Rate" = "BasalHeartRate(bpm)",
+           "Blood Pressure" = "BasalBloodPressure(mmHg)",
+           "Dobutamine Dose" = "DobutamineDose(mg)",
+           "Positive Stress" = PositiveStress) |>
+  knitr::kable()
+stress_echo |>
+  select(HypertensionHistory, DiabetesHistory, BypassSurgeryHistory, AngioplastyHistory,
+         SmokingHistory, MyocardialInfarctionHistory) |>
+  slice_head(n=5) |>
+    rename("Hypertension" = "HypertensionHistory",
+         "Diabetes" = "DiabetesHistory",
+         "Smoking" = "SmokingHistory",
+         "Prior MI" = "MyocardialInfarctionHistory",
+         "Bypass Surgery" = "BypassSurgeryHistory",
+         "Angioplasty" = "AngioplastyHistory") |>
+  knitr::kable()
+stress_echo |>
+  select(age, gender) |>
+  slice_head(n = 5) |>
+    rename("Age" = "age",
+          "Sex" = "gender") |>
+  knitr::kable()
+```
+:::
+
+First 5 of r nrow(stress_echo) patients; 7 of r ncol(stress_echo) variables.
 
 ## Materials and methods
 
