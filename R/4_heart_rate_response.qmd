@@ -31,7 +31,7 @@ We therefore expect most points to fall below it, and we want to see whether the
 
 ```{r}
 hr_age_plot <- ggplot((data = stressEcho),
-  mapping = aes(x = age, y = `MaxHeartRate(bpm)`))+
+  mapping = aes(x = Age, y = `MaxHeartRate(bpm)`))+
   geom_abline(slope = -1, intercept = 220)+
   geom_point(colour = pnw_palette(name = "Starfish", n = 1))+
   theme_minimal() +
@@ -58,7 +58,7 @@ Before fitting the regression, we describe the maximum heart rate and the percen
 
 ```{r}
 summary_gender <- stressEcho |> 
-  group_by(gender) |> 
+  group_by(Gender) |> 
   summarise(n = n(),
             mean_maxhr = mean(`MaxHeartRate(bpm)`, na.rm = TRUE),
             sd_maxhr = sd(`MaxHeartRate(bpm)`, na.rm = TRUE),
@@ -100,7 +100,7 @@ This plot shows the maximum heart rate by age, coloured by sex, with a fitted st
 
 ```{r}
 hr_age_sex_plot <- ggplot(data = stressEcho,
-       aes(x = age, y = `MaxHeartRate(bpm)`, colour = gender)) +
+       aes(x = Age, y = `MaxHeartRate(bpm)`, colour = Gender)) +
   geom_point() +
   geom_smooth(method = "lm", se = FALSE) +
   scale_colour_manual(values = pnw_palette(name = "Starfish", n = 2)) +
@@ -128,7 +128,7 @@ The two fitted lines almost overlap, so women and men reach a similar maximum he
 We fit a linear regression of maximum heart rate on age, sex and diabetes. The aim is to estimate how much the maximum heart rate changes with each year of age, and whether sex or diabetes are associated with it once the other variables are held fixed.
 
 ```{r}
-model_hr <- lm(`MaxHeartRate(bpm)` ~ age + gender + `DiabetesHistory`, data = stressEcho)
+model_hr <- lm(`MaxHeartRate(bpm)` ~ Age + Gender + `DiabetesHistory`, data = stressEcho)
 summary(model_hr)
 
 model_hr_tidy <- broom::tidy(model_hr, conf.int = TRUE)

@@ -36,7 +36,7 @@ The data is already cleaned. So now, it is sensible to simplify the data set to 
 
 ```{r}
 medical_history <- stress_echo |> 
-  select(AnyEvent, HypertensionHistory,DiabetesHistory, SmokingHistory, MyocardialInfarctionHistory, AngioplastyHistory, BypassSurgeryHistory, age, gender)
+  select(AnyEvent, HypertensionHistory,DiabetesHistory, SmokingHistory, MyocardialInfarctionHistory, AngioplastyHistory, BypassSurgeryHistory, Age, Gender)
 ```
 
 `BurdenScore` variable is created. It will consist on a score given to each patient depending on the their clinical history (Scores go from 0 to 6). Smoking history is divided in three categories: `non-smokers`, `moderate` and `heavy`. For the purpose of our analysis, we are simplifying to `non-smokers` and `smokers`.
@@ -195,7 +195,7 @@ burden_plot
 A logistic regression model is trained with our data to find out which out of all the variables chosen have a bigger effect on the occurrence of a cardiac event. These findings are presented in a forest plot as well as a data table.
 
 ```{r}
-model <- glm(data = medical_history, formula = AnyEvent ~ age + gender + HypertensionHistory + DiabetesHistory + AngioplastyHistory + BypassSurgeryHistory + MyocardialInfarctionHistory + SmokingHistory,
+model <- glm(data = medical_history, formula = AnyEvent ~ Age + Gender + HypertensionHistory + DiabetesHistory + AngioplastyHistory + BypassSurgeryHistory + MyocardialInfarctionHistory + SmokingHistory,
       family = binomial)
 
 forest_data <- model |>
@@ -223,8 +223,7 @@ forest_plot <- ggplot(forest_data,
                               "HypertensionHistory" = "Hypertension", 
                               "MyocardialInfarctionHistory" = "Myocardial infarction",
                               "SmokingHistory" = "Smoking",
-                              "gendermale" = "Male (vs female)",
-                              "age" = "Age"))+
+                              "gendermale" = "Male (vs female)"))+
   labs(x = "Odds ratio (95% CI, log scale)",
        y=NULL, 
        title = "Adjusted odds ratios for a cardiac event within one year")

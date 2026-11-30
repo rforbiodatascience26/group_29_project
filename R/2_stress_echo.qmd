@@ -22,14 +22,14 @@ First, we define the variable we are trying to explain (AnyEvent) and the variab
 
 ```{r}
 new <- stressEcho |>
-  select(AnyEvent, PositiveStress, ECGDiagnosis, WallMotionAbnormality, chestpain,
+  select(AnyEvent, PositiveStress, ECGDiagnosis, WallMotionAbnormality, Chestpain,
          HypertensionHistory, DiabetesHistory, SmokingHistory, MyocardialInfarctionHistory,
          AngioplastyHistory,BypassSurgeryHistory) |>
   mutate(
     any_event = if_else(AnyEvent == "yes", 1, 0),
     posSE = if_else(PositiveStress == "yes", 1, 0),
     restwma = if_else(WallMotionAbnormality == "yes", 1, 0),
-    chestpain_bn = if_else(chestpain == "yes", 1, 0),
+    chestpain_bn = if_else(Chestpain == "yes", 1, 0),
     abnormal_ecg = if_else(as.character(ECGDiagnosis) %in% c("normal", "0"), 0, 1)
   )
 
