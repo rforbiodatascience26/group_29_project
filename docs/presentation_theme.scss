@@ -9,3 +9,15 @@ $presentation-h2-font-size: 1.4em;
 #title-slide .subtitle {
   font-size: 1.5em;
 }
+.d-plot {
+  width: 115% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+}
+
+.d-caption {
+  font-size: 0.8em;
+  margin-top: 0.2em;
+}
