@@ -26,7 +26,7 @@ incremental: true
 -   Question: Is medical story related to cardiac events events?
 -   Question: How well does the stress echo identify who will have an event?
 -   \[Question D\]
--   \[Question E\]
+-   Question: Does the heart rate response depend on age, sex and diabetes?
 
 ## Materials and methods
 
