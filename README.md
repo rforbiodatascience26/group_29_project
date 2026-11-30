@@ -4,8 +4,8 @@
 | Student ID  | GitHub user |
 | ------------- | ------------- |
 | s263486  | jamurmur |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| s263476 | danielos2233  |
+| s263516  | saratownsend  |
 | Content Cell  | Content Cell  |
 | Content Cell  | Content Cell  |
 
