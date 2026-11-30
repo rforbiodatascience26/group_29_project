@@ -166,15 +166,11 @@ Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
 ## **Stress echo is highly correlated with having an event**
 
-![](images/03_matrix-01.png)
-
-Confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches.
+![](images/02_matrix.png)Confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches.
 
 ## **Stress echo is highly correlated with having an event**
 
-![](images/03_barplot-01.png)
-
-Another way to approach this task is a linear model. Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event and agrees with the findings described in the plot. posSE is a statistically significant predictor of the outcome (p \< 0.001).
+![](images/02_barplot.png)Another way to approach this task is a linear model. Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event and agrees with the findings described in the plot. posSE is a statistically significant predictor of the outcome (p \< 0.001).
 
 ## **\[Person D: dobutamine finding\]**
 

@@ -3,3 +3,9 @@ title: "00_all"
 format: html
 ---
 
+```{r}
+source("0_load_&_clean_data.qmd")
+source("1_medical_story_related_to_events.qmd")
+source("2_stress_echo.qmd")
+source("4_heart_rate_response.qmd")
+```

@@ -115,7 +115,7 @@ ggplot(cm, aes(x = outcome, y = test_result, fill = correct)) +
   ) +
   theme_minimal(base_size = 16) +
   theme(legend.position = "none", panel.grid = element_blank())
-ggsave(filename = here("results/03_matrix.png"))
+ggsave(filename = here("results/02_matrix.png"))
 ```
 
 Let's calculate the event rate using two different approaches:
@@ -182,7 +182,7 @@ ggplot(pse, aes(x = metric, y = value, fill = metric)) +
   theme(legend.position = "none",
         panel.grid.major.x = element_blank(),
         panel.grid.minor = element_blank())
-ggsave(filename = here("results/03_barplot.png"))
+ggsave(filename = here("results/02_barplot.png"))
 ```
 
 Another way to approach this task is a linear model. In our case since the outcome is binary, a logistic regression works best
