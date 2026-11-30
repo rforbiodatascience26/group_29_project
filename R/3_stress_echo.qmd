@@ -185,7 +185,7 @@ ggplot(pse, aes(x = metric, y = value, fill = metric)) +
 ggsave(filename = here("results/03_barplot.png"))
 ```
 
-Another way to approach this task is a linear model. In our casem since the outcome is binary, a logistic regression works best
+Another way to approach this task is a linear model. In our case since the outcome is binary, a logistic regression works best
 
 ```{r}
 # Logistic regression
