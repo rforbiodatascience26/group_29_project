@@ -24,4 +24,4 @@ The dataset is **not included in this repository**.
 
 ## AI declaration
 ### jamurmur
-Used Claude Sonnet 5.5 for understanding course requirements, project structure and conceptual understanding. Claude gave feedback. Checked course-related information against the course website to ensure all objective of the project were fulfilled. The guidance influenced how I structured my analysis file, read data and exported figures. I remain responsible for the final content.
+Used Claude Sonnet 5.5 to ensure even workload division among group members. Also, it was used for conceptual understanding and ensuring all the requirements of the project are fulfilled. Claude gave feedback about the project for improvements.
