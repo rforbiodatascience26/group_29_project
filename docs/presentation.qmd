@@ -89,7 +89,7 @@ Gender
 library("tidyverse")
 library("here")
 
-stress_echo <- read_tsv(file = here("data/0_clean_data.tsv"))
+stress_echo <- read_tsv(file = here("data/_raw/0_clean_data.tsv"))
 
 ```
 
@@ -124,7 +124,6 @@ stress_echo |>
 ```
 :::
 
-First 5 of r nrow(stress_echo) patients; 7 of r ncol(stress_echo) variables.
 
 ## Materials and methods
 
@@ -144,7 +143,6 @@ stressEcho <- stressEcho |>
   )
 ```
 
-\[Workflow in one sentence: load, clean, augment, analyse\]
 
 ## Event rates are higher with more medical history
 
@@ -170,15 +168,7 @@ Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
 ## **Stress echo is highly correlated with having an event**
 
-![](images/03_matrix.png){fig-align="center"}
-
-Confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches.
-
-## **Stress echo is highly correlated with having an event**
-
-![](images/03_barplot.png)
-
-Another way to approach this task is a linear model. Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event and agrees with the findings described in the plot. In other words, posSE is a statistically significant predictor of the outcome (p \< 0.001).
+![Stress Echo is the strongest event predictor](images/03_plot.png)\[One result sentence\]
 
 ## \[Person D: dobutamine finding\]
 
