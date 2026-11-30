@@ -1,0 +1,340 @@
+---
+title: "5_ejection_fraction_response"
+format: html
+---
+
+### How does ejection fraction change in response to dobutamine administration?
+
+*Physiological background:*
+
+Ejection fraction (EF) describes the percentage of blood pumped out of the heart's left ventricle with each heartbeat. It is an indicator of the heart's pumping function.
+
+*Goal:*
+
+-   Investigate how EF changes during dobutamine stimulation and whether these changes are associated with subsequent events, previous myocardial infarction or gender
+
+-   examine the influence of patient characteristics using linear regression
+
+### Analysis setup and initial statistics
+
+```{r}
+# load packages
+library(tidyverse)
+library(PNWColors)
+```
+
+```{r}
+# load clean data
+stressEcho <- read_tsv("../data/_raw/0_clean_data.tsv")
+```
+
+```{r}
+# create EF change variable
+stressEcho <- stressEcho |>
+  mutate(
+    EF_change = `DobutamineEjectionFraction(percent)` -
+                `CardiacEjectionFraction(percent)`
+  )
+```
+
+```{r}
+# overall change in EF
+stressEcho <- stressEcho |>
+  mutate(
+    EF_response = case_when(
+      EF_change > 0 ~ "Increased",
+      EF_change < 0 ~ "Decreased",
+      EF_change == 0 ~ "Unchanged"
+    )
+  )
+
+stressEcho |> 
+  count(EF_response) |>
+  mutate(Percentage = round(n / sum(n) * 100, 1))
+```
+
+The table above shows that EF increased during dobutamine stimulation in the vast majority of the patients, with 94.1% having experienced an increase. Since the direction of change alone does not tell us how large the increase was, we also examine the magnitude of changes.
+
+```{r}
+# summary statistics
+stressEcho |>
+  summarise(
+    Number_of_patients = n(),
+    Mean_change = mean(EF_change, na.rm = TRUE),
+    Median_change = median(EF_change, na.rm = TRUE),
+    SD_change = sd(EF_change, na.rm = TRUE),
+    Minimum = min(EF_change, na.rm = TRUE),
+    Maximum = max(EF_change, na.rm = TRUE)
+  )
+```
+
+Notes on summary statistics: The mean and median EF change values indicate that the typical patient experienced an increase of approx. 10 percentage points in EF during dobutamine stimulation. Their relatively similar values suggest that the overall average is reasonably representative of the typical change. The remaining statistics, however, show that the individual responses varied considerably.
+
+### EF change by subsequent event status
+
+```{r}
+# visual comparison of baseline vs dobutamine EF
+ggplot(stressEcho, aes(
+  x = `CardiacEjectionFraction(percent)`,
+  y = `DobutamineEjectionFraction(percent)`,
+  color = AnyEvent
+)) +
+  geom_point(
+    size = 2,
+    alpha = 0.5
+  ) +
+  geom_abline(
+    intercept = 0,
+    slope = 1,
+    linetype = "dashed",
+    color = "black"
+  ) +
+  scale_color_manual(
+    values = pnw_palette("Starfish", 2)
+  ) + 
+  coord_equal() +
+  labs(
+    title = "Baseline versus dobutamine ejection fraction",
+    x = "Baseline ejection fraction (%)",
+    y = "Dobutamine ejection fraction (%)",
+    color = "Subsequent event"
+  ) +
+  theme_minimal()
+```
+
+Scatterplot interpretation: The plot shows a clear positive relationship between baseline and dobutamine EF. Most observations lie above the dashed diagonal line, which points to an EF increase and is consistent with the earlier findings.
+
+There is no obvious visual separation between patients who experienced an event and those who did not.
+
+Further statistical comparison is needed to determine whether the magnitude of changes differs between the event groups.
+
+```{r}
+# summary statistics
+stressEcho |>
+  group_by(AnyEvent) |>
+  summarise(
+    Patients = n(),
+    Mean = mean(EF_change, na.rm = TRUE),
+    Median = median(EF_change, na.rm = TRUE),
+    SD = sd(EF_change, na.rm = TRUE)
+  )
+```
+
+Notes on summary statistics: Patients without a subsequent event experienced a larger increase in EF on average. The median EF change was also higher in the group without subsequent events, suggesting that a smaller increase in EF may be associated with subsequent events.
+
+```{r}
+# visual comparison using boxplot
+ggplot(stressEcho, aes(
+  x = AnyEvent,
+  y = EF_change,
+  fill = AnyEvent
+)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(
+    values = pnw_palette("Starfish", 2)
+  ) +
+  labs(
+    title = "Change in EF by subsequent event status",
+    x = "Subsequent event",
+    y = "Change in EF (%)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+```{r}
+# is the difference between the groups statistically significant?
+summary(lm(EF_change ~ AnyEvent, data = stressEcho))
+```
+
+Interpretation: The regression results show that patients with subsequent events had an average increase that was 2.26% lower than the patients without. Since the p-value is below 0.05 (0.0001355), the difference is statistically significant. However, the R-squared value shows that subsequent event status accounts for only a small part (2.6%) of the difference in EF change between patients, meaning that its explanatory power is limited.
+
+### EF change by previous myocardial infarction
+
+```{r}
+# Summary statistics by previous MI
+stressEcho |>
+  group_by(MyocardialInfarctionHistory) |>
+  summarise(
+    Patients = n(),
+    Mean = mean(EF_change, na.rm = TRUE),
+    Median = median(EF_change, na.rm = TRUE),
+    SD = sd(EF_change, na.rm = TRUE)
+  )
+```
+
+```{r}
+# Visual comparison by previous MI
+ggplot(stressEcho, aes(
+  x = MyocardialInfarctionHistory,
+  y = EF_change,
+  fill = MyocardialInfarctionHistory
+)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(
+    values = pnw_palette("Starfish", 2)
+  ) +
+  labs(
+    title = "Change in EF by previous myocardial infarction",
+    x = "Previous myocardial infarction",
+    y = "Change in EF (percentage points)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+Interpretation: Patients without a previous MI had slightly larger but similar mean and median EF increase. The boxplot shows considerable overlap between the groups, with no clear visual difference in their EF responses. Overall, previous MI does not appear to be associated with a substantial difference in EF change.
+
+### EF change by gender
+
+```{r}
+# Summary statistics by gender
+stressEcho |>
+  group_by(gender) |>
+  summarise(
+    Patients = n(),
+    Mean = mean(EF_change, na.rm = TRUE),
+    Median = median(EF_change, na.rm = TRUE),
+    SD = sd(EF_change, na.rm = TRUE)
+  )
+```
+
+```{r}
+# Visual comparison by gender
+ggplot(stressEcho, aes(
+  x = gender,
+  y = EF_change,
+  fill = gender
+)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(
+    values = pnw_palette("Starfish", 2)
+  ) +
+  labs(
+    title = "Change in EF by gender",
+    x = "Gender",
+    y = "Change in EF (percentage points)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+Interpreration: Female patients had a slightly higher but similar EF increase than male patients. The median EF change was identical in both groups. The boxplot shows considerable overlap between the distributions, with no clear visual difference in EF response between genders. Overall, gender does not appear to be associated with a substantial difference in EF change.
+
+### Multiple linear regression
+
+Next, we aim to use a multiple linear regression model to examine the association between EF change and baseline EF, age, gender and previous MI simultaneously.
+
+```{r}
+# multiple linear regression
+ef_model <- lm(
+  EF_change ~ `CardiacEjectionFraction(percent)` +
+    age + gender + MyocardialInfarctionHistory,
+  data = stressEcho
+)
+
+summary(ef_model)
+```
+
+Interpretation: None of the four explanatory variables (baseline EF, age, gender, and previous MI) showed a statistically significant association with EF change. Therefore, the model provides little evidence that these factors individually explain differences in EF response to dobutamine.
+
+```{r}
+# Extract regression coefficients and confidence intervals
+results <- results |>
+  mutate(
+    Variable = c(
+      "Baseline EF",
+      "Age",
+      "Male (vs female)",
+      "Previous MI (yes vs no)"
+    )
+  )
+
+# Forest plot
+ggplot(results, aes(x = Estimate, y = Variable)) +
+  geom_point(size = 2) +
+  geom_errorbarh(aes(xmin = Lower, xmax = Upper), height = 0.2) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  labs(
+  title = "Factors associated with EF change",
+  x = "Estimated effect on EF change (95% CI)",
+  y = NULL
+) +
+  theme_minimal()
+```
+
+Forest plot interpretation: All four confidence intervals cross the vertical zero line, indicating that none of the variables has a statistically significant association with EF change at the 5% significance level threshold.
+
+Age shows a slightly negative association, while baseline EF has a very small positive coefficient. Previous MI and male gender also have negative estimated coefficients. The confidence intervals are relatively wide, indicating uncertainty around these estimates.
+
+### Regression diagnostics
+
+To assess whether the model is appropiate we examine its residuals (the differences between observed and predicted Ef changes), using two diagnostic plots.
+
+```{r}
+# Create data for diagnostic plots
+diagnostics <- data.frame(
+  Fitted = fitted(ef_model),
+  Residuals = residuals(ef_model)
+)
+
+# Residuals vs fitted values
+ggplot(diagnostics, aes(x = Fitted, y = Residuals)) +
+  geom_point(color = pnw_palette("Starfish", 2)[1], alpha = 0.7) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_smooth(
+    method = "loess",
+    se = FALSE,
+    color = pnw_palette("Starfish", 2)[2]
+  ) +
+  labs(
+    title = "Residuals vs Fitted",
+    x = "Fitted values",
+    y = "Residuals"
+  ) +
+  theme_minimal()
+```
+
+Residuals vs fitted plot interpretation: The plot shows that the residuals are generally scattered around zero, with no clear pattern, suggesting that a linear regression is suitable.
+
+```{r}
+# normal Q-Q plot
+ggplot(diagnostics, aes(sample = Residuals)) +
+  stat_qq(color = pnw_palette("Starfish", 2)[1]) +
+  stat_qq_line(color = pnw_palette("Starfish", 2)[2]) +
+  labs(
+    title = "Normal Q-Q plot",
+    x = "Theoretical quantiles",
+    y = "Standardised residual quantiles"
+  ) +
+  theme_minimal()
+```
+
+Q-Q plot interpretation: The points largely follow the diagonal line, but some deviate from it at the ends. This suggests that the residuals are not perfectly normally distributed.
+
+Overall, the diagnostic plots do not indicate major problems with the linearity assumption, but deviations are present, such that the regression results should be interpreted with some caution.
+
+### Regression to the mean
+
+An important limitation is regression to the mean, which describes how unusually high or low measurements tend to be closer to the average when measured again. In our analysis, baseline EF is used both to calculate EF change and as an explanatory variable in the regression value, which influence the calculated change.
+
+```{r}
+# percentage of EF values that are multiples of 5
+stressEcho |>
+  summarise(
+    Baseline = mean(`CardiacEjectionFraction(percent)` %% 5 == 0) * 100,
+    Dobutamine = mean(`DobutamineEjectionFraction(percent)` %% 5 == 0) * 100
+  )
+```
+
+Approcimately 38.4% of baseline EF measurements and 53.2% of dobutamine EF measurements are multiples of five. This suggests that some EF values may have been rounded rather than measured precisely, which consitutues an important limitation.
+
+### Overall conclusion
+
+EF generally increased during dobutamine stimulation, with 94.1% of patients experiencing an increase. The mean increase was approximately 9.6%.
+
+Patients who experienced subsequent events had smaller mean EF than those without. This difference was statistically significant, although event status alone explained only a small part of the variation in EF change.
+
+Previous MI and gender showed little difference in EF responce. Moreover, the multiple linear regression did not identify any statistically significant associations between EF change and baseline EF, age, gender or previous MI.
+
+The findings should be interpreted with some caution due to possible rounding of EF measurements and the limitations identified in the regression diagnostics.
