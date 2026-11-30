@@ -63,8 +63,8 @@ stressEcho <- stressEcho |>
     AnyEvent ="any.event",
     ECGDiagnosis = "ecg"
     ) |>
-  mutate(chestpain = case_when(chestpain == 0 ~ "no",
-                             chestpain == 1 ~ "yes"),
+  mutate(Chestpain = case_when(Chestpain == 0 ~ "no",
+                             Chestpain == 1 ~ "yes"),
          WallMotionAbnormality = case_when(WallMotionAbnormality == 0 ~ "no",
                                            WallMotionAbnormality == 1 ~ "yes"),
          PositiveStress = case_when(PositiveStress == 0 ~ "no",
