@@ -9,6 +9,7 @@ author:
   - name: "Vera Vecherskaia"
 format:
   revealjs:
+    embed-resources: true
     theme: [default, presentation_theme.scss]
     slide-number: true
 editor: visual
