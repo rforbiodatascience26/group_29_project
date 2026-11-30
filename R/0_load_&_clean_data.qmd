@@ -13,7 +13,7 @@ library("readr")
 library("here")
 library("tidyverse")
 
-my_data_folder <- "~/"
+my_data_folder <- "~/data/_raw"
 dest_file <- file.path(my_data_folder, "stressEcho.csv")
 
 url <- "https://hbiostat.org/data/repo/stressEcho.csv"
@@ -90,5 +90,5 @@ stressEcho <- stressEcho |>
 
 ```{r}
 write_tsv(x=stressEcho,
-          file = here("data/0_clean_data.tsv"))
+          file = here("data/_raw/0_clean_data.tsv"))
 ```

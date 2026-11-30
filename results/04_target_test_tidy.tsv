@@ -1,0 +1,2 @@
+estimate1	estimate2	statistic	p.value	parameter	conf.low	conf.high	method	alternative
+0.16890080428954424	0.14054054054054055	0.5454748133431108	0.4601726007637366	1	-0.038562309470652936	0.09528283696866031	2-sample test for equality of proportions with continuity correction	two.sided

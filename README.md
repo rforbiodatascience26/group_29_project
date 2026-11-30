@@ -4,10 +4,10 @@
 | Student ID  | GitHub user |
 | ------------- | ------------- |
 | s263486  | jamurmur |
+| s263476 | danielos2233  |
+| s263516  | saratownsend  |
 | Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| s263709  | vvchrsk |
 
 ## Presentation
 Presentation found [here]() {ADD IT BEFORE SUBMISSION OF PROJECT}
@@ -24,4 +24,8 @@ The dataset is **not included in this repository**.
 
 ## AI declaration
 ### jamurmur
-Used Claude Sonnet 5.5 for understanding course requirements, project structure and conceptual understanding. Claude gave feedback. Checked course-related information against the course website to ensure all objective of the project were fulfilled. The guidance influenced how I structured my analysis file, read data and exported figures. I remain responsible for the final content.
+Used Claude Sonnet 5.5 to ensure even workload division among group members. Also, it was used for conceptual understanding and ensuring all the requirements of the project are fulfilled. Claude gave feedback about the project for improvements.
+
+
+### vvchrsk
+Used Claude and Gemini for assistance in debugging and plot aesthetics.  
