@@ -43,22 +43,15 @@ stressEcho |> count(ECGDiagnosis)
 stressEcho |> count(SmokingHistory)
 ```
 
-Define the tests (posSE, abnormal ecg, restwma, chestpain) and the outcome (any_event).
-
-```{r}
-new <- new |> 
-  mutate(
-    any_event = if_else((AnyEvent) == "yes", 1, 0),
-    posSE     = if_else((PositiveStress) == "yes", 1, 0)
-  )
-```
-
-Plot: one dot plot comparing the tests on those four measures. Check whether the test adds information beyond history: event rate by posSE within burden groups, or a logistic model with both. Slide 5, half of slide 8, and prepare to explain what predictive value means when the event rate is 16%.
+Conduct logistic regression to
 
 ```{r}
 # Logistic regression
 mod_logit <- glm(any_event ~ posSE, data = new, family = binomial)
-summary(mod_logit)
+
+exp(coef(mod_logit))      # odds ratio for posSE
+exp(confint(mod_logit))   # 95% confidence interval
+summary(mod_logit)$coefficients  # p-value is in the posSE row
 ```
 
 ```{r}
@@ -99,41 +92,74 @@ print(metrics_table)
 **Plotting**
 
 ```{r}
-plot_df <- metrics_table |>
-  select(test, Sensitivity, Specificity, PPV, NPV) |>
-  pivot_longer(
-    cols = c(Sensitivity, Specificity, PPV, NPV),
-    names_to = "metric",
-    values_to = "value"
-  ) |>
-  mutate(metric = factor(metric, levels = c("Sensitivity", "Specificity", "PPV", "NPV")))
+pal <- pnw_palette("Starfish", 4)
+
+cm <- new |>
+  count(posSE, any_event) |>
+  mutate(
+    test_result = factor(if_else(posSE == 1, "Positive", "Negative"),
+                         levels = c("Positive", "Negative")),
+    outcome     = factor(if_else(any_event == 1, "Event", "No event"),
+                         levels = c("Event", "No event")),
+    cell = case_when(
+      posSE == 1 & any_event == 1 ~ "True positive",
+      posSE == 1 & any_event == 0 ~ "False positive",
+      posSE == 0 & any_event == 1 ~ "False negative",
+      TRUE                        ~ "True negative"
+    ),
+    correct = posSE == any_event
+  )
+
+ggplot(cm, aes(x = outcome, y = test_result, fill = correct)) +
+  geom_tile(color = "white", linewidth = 3, alpha = 0.7) +
+  geom_text(aes(label = paste0(n, "\n", cell)), size = 6, lineheight = 0.9) +
+  scale_fill_manual(values = c(`TRUE` = pal[4], `FALSE` = pal[1])) +
+  scale_y_discrete(limits = rev) +          # puts "Positive" on top
+  labs(
+    title = "Stress echo vs. actual cardiac events",
+    x = "What actually happened",
+    y = "Stress echo result"
+  ) +
+  theme_minimal(base_size = 16) +
+  theme(legend.position = "none", panel.grid = element_blank())
+
+
+
+
+
 ```
 
 ```{r}
-ggplot(plot_df, aes(x = value, y = reorder(test, value), color = metric)) +
-  geom_segment(aes(x = 0, xend = value, yend = test), linewidth = 1.2) +
-  geom_point(size = 4) +
-  geom_text(
-    aes(label = scales::percent(value, accuracy = 1)),
-    hjust = -0.35, size = 3.5, show.legend = FALSE
-  ) +
-  facet_wrap(~ metric, ncol = 2) +
-  scale_x_continuous(
-    labels = scales::percent_format(accuracy = 1),
-    limits = c(0, 1.15)
-  ) +
-  scale_color_manual(values = pnw_palette("Starfish", 4)) +
+
+event_rate <- mean(new$any_event)
+
+pse <- metrics_table |>
+  filter(test == "Positive Stress Echo") |>
+  pivot_longer(c(Sensitivity, Specificity, PPV, NPV),
+               names_to = "metric", values_to = "value") |>
+  mutate(metric = factor(metric, levels = c("Sensitivity", "Specificity", "PPV", "NPV")))
+
+ggplot(pse, aes(x = metric, y = value, fill = metric)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = scales::percent(value, accuracy = 1)),
+            vjust = -0.5, size = 6) +
+  scale_x_discrete(labels = c(
+    Sensitivity = "Sensitivity\n(catches events)",
+    Specificity = "Specificity\n(clears healthy)",
+    PPV         = "PPV\n(positive = event?)",
+    NPV         = "NPV\n(negative = safe?)"
+  )) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1.1),
+                     breaks = seq(0, 1, 0.25)) +
+  scale_fill_manual(values = pnw_palette("Starfish", 4)) +
   labs(
-    title = "Diagnostic Performance by Metric",
-    subtitle = "Cohort event rate = 16% (n = 558)",
+    title = "How well does a stress echo predict cardiac events?",
+    subtitle = paste0("Overall event rate: ", scales::percent(event_rate, accuracy = 1),
+                      " (n = ", nrow(new), ")"),
     x = NULL, y = NULL
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "none",
-    panel.grid.minor = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
-
-ggsave("03_plot.png", width = 8, height = 4.8, dpi = 300)
+  theme_minimal(base_size = 15) +
+  theme(legend.position = "none",
+        panel.grid.major.x = element_blank(),
+        panel.grid.minor = element_blank())
 ```
