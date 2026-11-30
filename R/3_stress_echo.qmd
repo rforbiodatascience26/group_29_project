@@ -43,16 +43,7 @@ stressEcho |> count(ECGDiagnosis)
 stressEcho |> count(SmokingHistory)
 ```
 
-Conduct logistic regression to
-
-```{r}
-# Logistic regression
-mod_logit <- glm(any_event ~ posSE, data = new, family = binomial)
-
-exp(coef(mod_logit))      # odds ratio for posSE
-exp(confint(mod_logit))   # 95% confidence interval
-summary(mod_logit)$coefficients  # p-value is in the posSE row
-```
+Let's make a table summarizing main characteristics of binary predictions - Sensitivity, Specificity, positive predictive value (PPV), and negative predictive value (NPV) of various conditions, including both the history and the stress echo
 
 ```{r}
 metrics_table <- new |>
@@ -91,6 +82,8 @@ print(metrics_table)
 
 **Plotting**
 
+Since we are mainly interested in just the stress echo, let's visualise the table as a so called confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches.
+
 ```{r}
 pal <- pnw_palette("Starfish", 4)
 
@@ -122,39 +115,65 @@ ggplot(cm, aes(x = outcome, y = test_result, fill = correct)) +
   ) +
   theme_minimal(base_size = 16) +
   theme(legend.position = "none", panel.grid = element_blank())
+```
 
+Let's calculate the event rate using two different approaches:
 
-
-
-
+```{r}
+nrow(new)
 ```
 
 ```{r}
+new |>
+  count(any_event)
+```
 
+```{r}
+89 / 558
+```
+
+Only 89 patients have events out of 558 patients we have in total.
+
+That means that the even rate is approximately 16%
+
+```{r}
 event_rate <- mean(new$any_event)
+event_rate
+```
 
+That value can also be found via mean function.
+
+Now let's summarize it in a barplot of main characteristics of binary predictions - Sensitivity, Specificity, positive predictive value (PPV), and negative predictive value (NPV).
+
+First, making the table for the plot to use.
+
+```{r}
 pse <- metrics_table |>
   filter(test == "Positive Stress Echo") |>
   pivot_longer(c(Sensitivity, Specificity, PPV, NPV),
                names_to = "metric", values_to = "value") |>
   mutate(metric = factor(metric, levels = c("Sensitivity", "Specificity", "PPV", "NPV")))
+```
 
+Second, making the plot itself.
+
+```{r}
 ggplot(pse, aes(x = metric, y = value, fill = metric)) +
   geom_col(width = 0.6) +
   geom_text(aes(label = scales::percent(value, accuracy = 1)),
             vjust = -0.5, size = 6) +
   scale_x_discrete(labels = c(
-    Sensitivity = "Sensitivity\n(catches events)",
-    Specificity = "Specificity\n(clears healthy)",
-    PPV         = "PPV\n(positive = event?)",
-    NPV         = "NPV\n(negative = safe?)"
+    Sensitivity = "Sensitivity\n(TP / (TP + FN))",
+    Specificity = "Specificity\n(TN / (TN + FP))",
+    PPV         = "PPV\n(TP / (TP + FP))",
+    NPV         = "NPV\n(TN / (TN + FN)))"
   )) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 1.1),
                      breaks = seq(0, 1, 0.25)) +
   scale_fill_manual(values = pnw_palette("Starfish", 4)) +
   labs(
     title = "How well does a stress echo predict cardiac events?",
-    subtitle = paste0("Overall event rate: ", scales::percent(event_rate, accuracy = 1),
+    subtitle = paste0("Overall event rate: 16%",
                       " (n = ", nrow(new), ")"),
     x = NULL, y = NULL
   ) +
@@ -163,3 +182,16 @@ ggplot(pse, aes(x = metric, y = value, fill = metric)) +
         panel.grid.major.x = element_blank(),
         panel.grid.minor = element_blank())
 ```
+
+Another way to approach this task is a linear model. In our casem since the outcome is binary, a logistic regression works best
+
+```{r}
+# Logistic regression
+mod_logit <- glm(any_event ~ posSE, data = new, family = binomial)
+
+exp(coef(mod_logit))      # odds ratio for posSE
+exp(confint(mod_logit))   # 95% confidence interval
+summary(mod_logit)$coefficients  # p-value is in the posSE row
+```
+
+That output can be interpreted as "when a patient has positive stress echo they are 4.5 times more likely to have an event" and agrees with the findings described in the plot. In other words, posSE is a statistically significant predictor of the outcome (p \< 0.001).
