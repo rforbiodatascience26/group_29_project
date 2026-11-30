@@ -4,8 +4,9 @@ format: html
 ---
 
 ```{r}
-source("0_load_&_clean_data.qmd")
-source("1_medical_story_related_to_events.qmd")
-source("2_stress_echo.qmd")
-source("4_heart_rate_response.qmd")
+library(knitr)
+source(knitr::purl("0_load_&_clean_data.qmd"))
+source(knitr::purl("1_medical_story_related_to_events.qmd"))
+source(knitr::purl("2_stress_echo.qmd"))
+source(knitr::purl("4_heart_rate_response.qmd"))
 ```
