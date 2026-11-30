@@ -25,3 +25,7 @@ The dataset is **not included in this repository**.
 ## AI declaration
 ### jamurmur
 Used Claude Sonnet 5.5 to ensure even workload division among group members. Also, it was used for conceptual understanding and ensuring all the requirements of the project are fulfilled. Claude gave feedback about the project for improvements.
+
+
+### vvchrsk
+Used Claude and Gemini for assistance in debugging and plot aesthetics.  
