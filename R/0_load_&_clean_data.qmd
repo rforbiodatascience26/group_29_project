@@ -31,6 +31,10 @@ The data is renamed for easiest identification of the variables. Also, binary ev
 stressEcho <- stressEcho |>
   select(-...1) |>
   rename(
+    Age = "age",
+    Gender = "gender",
+    Chestpain = "chestpain",
+    Death = "death",
     "BasalHeartRate(bpm)" = "bhr",
     "BasalBloodPressure(mmHg)" = "basebp",
     "BasalDoubleProduct" = "basedp",
