@@ -1,119 +1,122 @@
 ---
 title: "4_heart_rate_response"
 format: html
+author: "Daniel Cifuentes García"
 ---
 
-We load the necessary libraries
+We load the necessary libraries and also the csv previously cleaned by a teammate.
 
 ```{r}
 library(tidyverse)
 library(ggplot2)
 library(here)
+library(broom)
+library(PNWColors)
 
-stressEcho <- read_csv(here("data", "_raw", "stressEcho.csv"), na = c("N/A"))
-
-head(stressEcho)
-```
-
-1. Prototype: maxhr vs age (+ line 220 - age)
-
-```{r}
-ggplot((data = stressEcho),
-  mapping = aes(x = age, y = maxhr))+
-  geom_abline(slope = -1, intercept = 220)+
-  geom_point()
-```
-
-2. Summaries by gender, diabetes, hypertension
-
-```{r}
-title: "4_heart_rate_response"
-format: html
----
-```
-
-
-We load the necessary libraries
-
-```{r}
-library(tidyverse)
-library(ggplot2)
-library(here)
-
-stressEcho <- read_csv(here("data", "_raw", "stressEcho.csv"), na = c("N/A"))
+stressEcho <- read_tsv(here("data", "0_clean_data.tsv"), na = c("N/A"))
 
 head(stressEcho)
 ```
 
-1. Prototype: maxhr vs age (+ line 220 - age)
+1.  **Prototype: MaxHeartRate(bpm) vs age (+ line 220 - age)**
+
+This plot shows the maximum heart rate reached during the test (\`MaxHeartRate(bpm)\`) against the age of each patient. The solid line is the commonly used age-predicted maximum heart rate (220 − age).
+
+We therefore expect most points to fall below it, and we want to see whether the maximum heart rate decreases with age.
 
 ```{r}
-ggplot((data = stressEcho),
-  mapping = aes(x = age, y = maxhr))+
+hr_age_plot <- ggplot((data = stressEcho),
+  mapping = aes(x = age, y = `MaxHeartRate(bpm)`))+
   geom_abline(slope = -1, intercept = 220)+
-  geom_point()
+  geom_point(colour = pnw_palette(name = "Starfish", n = 1))+
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  labs(x = "Age (years)",
+       y = "Maximum heart rate (bpm)",
+       title = "Maximum heart rate by age",
+       subtitle = "solid line = predicted maximum (220 - age)")
+
+ggsave(filename = here("results/04_maxhr_vs_age.png"),
+       plot = hr_age_plot,
+       width = 9, height = 4.5,
+       units = "in", dpi = 300,
+       bg = "white")
+
+hr_age_plot
 ```
 
-2. Summaries by gender, diabetes, hypertension
+Most patients lie below the 220 − age line, so few reached their predicted maximum heart rate. The trend with age is weak and the points are widely spread, which is quantified in the regression below.
+
+2.  **Summaries by gender, diabetes, hypertension**
+
+Before fitting the regression, we describe the maximum heart rate and the percentage of the predicted maximum by gender, diabetes and hypertension.
 
 ```{r}
 summary_gender <- stressEcho |> 
   group_by(gender) |> 
   summarise(n = n(),
-            mean_maxhr = mean(maxhr, na.rm = TRUE),
-            sd_maxhr = sd(maxhr, na.rm = TRUE),
-            mean_pctMphr = mean(pctMphr, na.rm = TRUE),
-            sd_Mphr = sd(pctMphr, na.rm = TRUE))
+            mean_maxhr = mean(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            sd_maxhr = sd(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            mean_pctMphr = mean(`MaxPredictedHeartRate(percent)`, na.rm = TRUE),
+            sd_Mphr = sd(`MaxPredictedHeartRate(percent)`, na.rm = TRUE))
 
 summary_diabetes <- stressEcho |> 
-  group_by(hxofDM) |> 
+  group_by(`DiabetesHistory`) |> 
   summarise(n = n(),
-            mean_maxhr = mean(maxhr, na.rm = TRUE),
-            sd_maxhr = sd(maxhr, na.rm = TRUE),
-            mean_pctMphr = mean(pctMphr, na.rm = TRUE),
-            sd_Mphr = sd(pctMphr, na.rm = TRUE))
+            mean_maxhr = mean(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            sd_maxhr = sd(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            mean_pctMphr = mean(`MaxPredictedHeartRate(percent)`, na.rm = TRUE),
+            sd_Mphr = sd(`MaxPredictedHeartRate(percent)`, na.rm = TRUE))
 
 
 summary_hypertension <-stressEcho |> 
-  group_by(hxofHT) |> 
+  group_by(`HypertensionHistory`) |> 
   summarise(n = n(),
-            mean_maxhr = mean(maxhr, na.rm = TRUE),
-            sd_maxhr = sd(maxhr, na.rm = TRUE),
-            mean_pctMphr = mean(pctMphr, na.rm = TRUE),
-            sd_Mphr = sd(pctMphr, na.rm = TRUE))       
+            mean_maxhr = mean(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            sd_maxhr = sd(`MaxHeartRate(bpm)`, na.rm = TRUE),
+            mean_pctMphr = mean(`MaxPredictedHeartRate(percent)`, na.rm = TRUE),
+            sd_Mphr = sd(`MaxPredictedHeartRate(percent)`, na.rm = TRUE))       
 
 summary_gender
 summary_diabetes
 summary_hypertension
 ```
 
-3. Plot: maxhr vs age by gender, fitted lines
+Maximum heart rate was almost the same in women and men, and only slightly higher (about 2 bpm) in patients with diabetes. Patients with hypertension reached a lower maximum heart rate than those without (about 116 vs 127 bpm).
+
+3.  **Plot: MaxHeartRate(bpm)** **vs age by gender, fitted lines**
 
 ```{r}
-ggplot(data = stressEcho,
-       aes(x = age, y = maxhr, colour = gender))+
+hr_age_sex_plot <- ggplot(data = stressEcho,
+       aes(x = age, y = `MaxHeartRate(bpm)`))+
   geom_smooth(method = 'lm', se = FALSE)+
-  geom_point()
-
+  geom_point(colour = pnw_palette(name = 'Starfish', n = 1))+
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  labs(x = "Age (years)",
+       y = "Maximum heart rate (bpm)",
+       title = "Maximum heart rate by age, coloured by sex")
+  
+hr_age_sex_plot
 
 ```
 
-4. Linear regression: maxhr ~ age + gender + hxofDM
+4.  **Linear regression**
 
 ```{r}
-model_hr <- lm(maxhr ~ age + gender + hxofDM, data = stressEcho)
+model_hr <- lm(`MaxHeartRate(bpm)` ~ age + gender + `DiabetesHistory`, data = stressEcho)
 summary(model_hr)
 broom::tidy(model_hr, conf.int = TRUE)
 ```
 
-5. Target heart rate vs event rate
+5.  **Target heart rate vs event rate**
 
 I use a 85% threshold, because is the typical criteria in this kind of studies.
 
 ```{r}
 stressEcho <- stressEcho |> 
-  mutate(target_hr = case_when(pctMphr >= 85 ~ 'Reached',
-                             pctMphr < 85 ~ 'Not reached'))
+  mutate(target_hr = case_when(`MaxPredictedHeartRate(percent)` >= 85 ~ 'Reached',
+                             `MaxPredictedHeartRate(percent)` < 85 ~ 'Not reached'))
 
 stressEcho |> 
   count(target_hr)
@@ -121,11 +124,15 @@ stressEcho |>
 event_group <- stressEcho |> 
   group_by(target_hr) |> 
   summarise(n = n(),
-            events = sum(any.event),
-            event_rate = mean(any.event))
+            events = sum(AnyEvent == 'yes', na.rm = TRUE),
+            event_rate = mean(AnyEvent == 'yes', na.rm = TRUE))
 event_group
 
-prop.test(event_group$events, event_group$n)
+# Order of groups: Not reached first, Reached second
+# Difference = Not reached - Reached
+target_test <- prop.test(x = event_group$events,
+                         n = event_group$n)
+
+target_test_tidy <- broom::tidy(target_test)
+target_test_tidy
 ```
-
-
