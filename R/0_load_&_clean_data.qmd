@@ -94,5 +94,5 @@ stressEcho <- stressEcho |>
 
 ```{r}
 write_tsv(x=stressEcho,
-          file = here("data/_raw/0_clean_data.tsv"))
+          file = here("data/0_clean_data.tsv"))
 ```
