@@ -23,10 +23,10 @@ incremental: true
 -   Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
 :::
 
--   Question: Is medical story related to cardiac events events?
--   Question: How well does the stress echo identify who will have an event?
--   Question: Heart rate does not change much with the factors studied, such as age, sex or diabetes.
--   Question: Does the heart rate response depend on age, sex and diabetes?
+-   Question 1: Is medical story related to cardiac events events?
+-   Question 2: How well does the stress echo identify who will have an event?
+-   Question 3: Heart rate does not change much with the factors studied, such as age, sex or diabetes.
+-   Question 4: Does the heart rate response depend on age, sex and diabetes?
 
 ## Materials and methods
 
@@ -89,7 +89,7 @@ Gender
 library("tidyverse")
 library("here")
 
-stress_echo <- read_tsv(file = here("data/_raw/0_clean_data.tsv"))
+stress_echo <- read_tsv(file = here("data/03_dat_aug.tsv"))
 
 ```
 
@@ -116,10 +116,8 @@ stress_echo |>
          "Angioplasty" = "AngioplastyHistory") |>
   knitr::kable()
 stress_echo |>
-  select(age, gender) |>
+  select(Age, Gender) |>
   slice_head(n = 4) |>
-    rename("Age" = "age",
-          "Sex" = "gender") |>
   knitr::kable()
 ```
 :::
@@ -146,13 +144,13 @@ stressEcho <- stressEcho |>
 
 ::::: r-stack
 ::: {.fragment .fade-out fragment-index="1"}
-![](../results/01_event_rates_plot.png){width="900px"}
+![](../results/05_event_rates_plot.png){width="900px"}
 
 All six factors had higher raw rates.
 :::
 
 ::: {.fragment fragment-index="1"}
-![](../results/01_burden_plot.png){width="900px"}
+![](../results/05_burden_plot.png){width="900px"}
 
 Event rates rose with the number of history factors.
 :::
@@ -160,13 +158,13 @@ Event rates rose with the number of history factors.
 
 ## MI, hypertension and diabetes remain after adjustment
 
-![](../results/01_forest_plot.png){.nostretch fig-align="center" width="900"}
+![](../results/05_forest_plot.png){.nostretch fig-align="center" width="900"}
 
 Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
 ## **Stress echo is highly correlated with having an event**
 
-![Stress Echo is the strongest event predictor](images/03_plot.png)\[One result sentence\]
+![Stress Echo is the strongest event predictor](images/06_plot.png)\[One result sentence\]
 
 ## \[Person D: dobutamine finding\]
 
@@ -198,8 +196,8 @@ We compared event rates between the two groups: no clear difference (p = 0.46), 
 ## Discussion and conclusion
 
 ::: incremental
--   \[Main answer across the four questions\]
--   \[Limitations: observational data, number of events\]
--   \[Data quality issues and how they were handled\]
--   \[Take-home message\]
+-   Question 1. The accumulation of clinical histories increase the probability of cardiac events. And there seem to be an association between MI, hypertension and diabetes to the occurrence of them.
+-   Question 2.
+-   Question 3. 
+-   Question 4. Heart rate does not change much with the factors studied, such as age, sex or diabetes.
 :::

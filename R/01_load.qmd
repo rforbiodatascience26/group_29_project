@@ -8,6 +8,8 @@ editor: visual
 ## Loading data
 
 ```{r}
+install.packages("PNWColors")
+library("PNWColors")
 library("here")
 library("tidyverse")
 ```
