@@ -1,0 +1,211 @@
+---
+title: "Factors associated with cardiac events after dobutamine stress echocardiography"
+subtitle: "R for Biodata Science"
+author:
+  - name: "Daniel Cifuentes Garcia"
+  - name: "Eliza"
+  - name: "Sara Townsend Escalante"
+  - name: "Jose Antonio Muriel Muriel"
+  - name: "Vera Vecherskaia"
+format:
+  revealjs:
+    theme: [default, presentation_theme.scss]
+    slide-number: true
+editor: visual
+incremental: true
+---
+
+## Introduction
+
+::: incremental
+-   Cardiac event prediction is essential to allow preventive treatment for the most vulnerable groups.
+
+-   Dobutamine is used to treat low blood pressure and heart failure, and simulates stress conditions for patients unable to undergo traditional stress echocardiography.
+:::
+
+-   Question: Is medical story related to cardiac events events?
+-   Question: How well does the stress echo identify who will have an event?
+-   \[Question D\]
+-   \[Question E\]
+
+## Materials and methods
+
+### Dataset
+
+::: incremental
+-   Obtained from a UCLA study on whether dobutamine stress testing can help predict cardiac events
+-   31 variables measured in 558 patients
+:::
+
+## Materials and methods
+
+### Dataset
+
+:::::: columns
+::: {.column width="33%"}
+#### ECG Variables
+
+Heart rate
+
+Blood pressure
+
+Positive Stress Echocardiogram
+
+Dobutamine dose
+:::
+
+::: {.column width="33%"}
+#### Cardiac Events
+
+Myocardial Infaction History
+
+Angioplasty History
+
+Hypertension History
+
+Bypass Surgery History
+
+Diabetes History
+
+Recent Cardiac Event
+:::
+
+::: {.column width="33%"}
+#### Patient Specific
+
+Age
+
+Gender
+:::
+::::::
+
+## Materials and methods
+
+### Dataset
+
+```{r}
+#| echo: false
+#| message: false
+library("tidyverse")
+library("here")
+
+stress_echo <- read_tsv(file = here("data/_raw/0_clean_data.tsv"))
+
+```
+
+::: {style="font-size: 70%;"}
+```{r}
+#| echo: false
+stress_echo |>
+  select("BasalHeartRate(bpm)", "BasalBloodPressure(mmHg)", "DobutamineDose(mg)", PositiveStress) |>
+  slice_head(n=5) |>
+    rename("Heart Rate" = "BasalHeartRate(bpm)",
+           "Blood Pressure" = "BasalBloodPressure(mmHg)",
+           "Dobutamine Dose" = "DobutamineDose(mg)",
+           "Positive Stress" = PositiveStress) |>
+  knitr::kable()
+stress_echo |>
+  select(HypertensionHistory, DiabetesHistory, BypassSurgeryHistory, AngioplastyHistory,
+         SmokingHistory, MyocardialInfarctionHistory) |>
+  slice_head(n=5) |>
+    rename("Hypertension" = "HypertensionHistory",
+         "Diabetes" = "DiabetesHistory",
+         "Smoking" = "SmokingHistory",
+         "Prior MI" = "MyocardialInfarctionHistory",
+         "Bypass Surgery" = "BypassSurgeryHistory",
+         "Angioplasty" = "AngioplastyHistory") |>
+  knitr::kable()
+stress_echo |>
+  select(age, gender) |>
+  slice_head(n = 5) |>
+    rename("Age" = "age",
+          "Sex" = "gender") |>
+  knitr::kable()
+```
+:::
+
+First 5 of r nrow(stress_echo) patients; 7 of r ncol(stress_echo) variables.
+
+## Materials and methods
+
+### Data wrangling
+
+``` {.r code-line-numbers="|2|3-5|6-11"}
+stressEcho <- stressEcho |>
+  select(-...1) |>
+  rename(
+    "BasalHeartRate(bpm)" = "bhr"
+  ) |>
+  mutate(
+    chestpain = case_when(
+      chestpain == 0 ~ "no",
+      chestpain == 1 ~ "yes"
+    )
+  )
+```
+
+\[Workflow in one sentence: load, clean, augment, analyse\]
+
+## Event rates are higher with more medical history
+
+::::: r-stack
+::: {.fragment .fade-out fragment-index="1"}
+![](../results/01_event_rates_plot.png){width="900px"}
+
+All six factors had higher raw rates.
+:::
+
+::: {.fragment fragment-index="1"}
+![](../results/01_burden_plot.png){width="900px"}
+
+Event rates rose with the number of history factors.
+:::
+:::::
+
+## MI, hypertension and diabetes remain after adjustment
+
+![](../results/01_forest_plot.png){.nostretch fig-align="center" width="900"}
+
+Angioplasty and bypass: higher raw rates, but no clear adjusted association.
+
+## **Stress echo is highly correlated with having an event**
+
+![Stress Echo is the strongest event predictor](images/03_plot.png)\[One result sentence\]
+
+## \[Person D: dobutamine finding\]
+
+\[Figure\]
+
+\[One result sentence\]
+
+## \[Person D: dobutamine comparison\]
+
+\[Figure\]
+
+\[One result sentence\]
+
+## Does heart rate response depend on age and sex?
+
+![](../results/04_maxhr_vs_age_coloured_by_sex.png){.nostretch fig-align="center" width="900"}
+
+Linear regression of maximum heart rate on age, sex and diabetes: only age showed a (small) association, about 0.2 bpm per year.
+
+## Does reaching the target heart rate change the event rate?
+
+| Target heart rate (≥ 85% of predicted) | Patients | Events | Event rate |
+|:---------------------------------------|---------:|-------:|-----------:|
+| Not reached                            |      373 |     63 |      16.9% |
+| Reached                                |      185 |     26 |      14.1% |
+
+We compared event rates between the two groups: no clear difference (p = 0.46), and with only 89 events a moderate one cannot be ruled out.
+
+
+
+## Discussion and conclusion
+
+::: incremental
+-   \[Main answer across the four questions\]
+-   \[Limitations: observational data, number of events\]
+-   \[Data quality issues and how they were handled\]
+-   \[Take-home message\]
+:::
