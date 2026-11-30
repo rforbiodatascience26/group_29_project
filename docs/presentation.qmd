@@ -124,7 +124,6 @@ stress_echo |>
 ```
 :::
 
-
 ## Materials and methods
 
 ### Data wrangling
@@ -142,7 +141,6 @@ stressEcho <- stressEcho |>
     )
   )
 ```
-
 
 ## Event rates are higher with more medical history
 
@@ -168,7 +166,25 @@ Angioplasty and bypass: higher raw rates, but no clear adjusted association.
 
 ## **Stress echo is highly correlated with having an event**
 
-![Stress Echo is the strongest event predictor](images/03_plot.png)\[One result sentence\]
+![](images/02_matrix.png)Confusion matrix - diagonal elements are what the matches between any_event and posSE, and off-diagonal elements are mismatches.
+
+## **Stress echo is highly correlated with having an event**
+
+![](images/02_barplot.png)Another way to approach this task is a linear model. Using glm function we found that when a patient has positive stress echo they are 4.5 times more likely to have an event and agrees with the findings described in the plot. posSE is a statistically significant predictor of the outcome (p \< 0.001).
+
+## **\[Person D: dobutamine finding\]**
+
+\[Figure\]
+
+\[One result sentence\]
+
+## **\[Person D: dobutamine comparison\]**
+
+\[Figure\]
+
+\[One result sentence\]
+
+[10 / 15](https://teaching.healthtech.dtu.dk/22100/rstudio6/files/projects/group_29_project/docs/presentation.html#/stress-echo-is-highly-correlated-with-having-an-event-1)
 
 ## \[Person D: dobutamine finding\]
 

@@ -63,8 +63,8 @@ stressEcho <- stressEcho |>
     AnyEvent ="any.event",
     ECGDiagnosis = "ecg"
     ) |>
-  mutate(chestpain = case_when(chestpain == 0 ~ "no",
-                             chestpain == 1 ~ "yes"),
+  mutate(Chestpain = case_when(Chestpain == 0 ~ "no",
+                             Chestpain == 1 ~ "yes"),
          WallMotionAbnormality = case_when(WallMotionAbnormality == 0 ~ "no",
                                            WallMotionAbnormality == 1 ~ "yes"),
          PositiveStress = case_when(PositiveStress == 0 ~ "no",
@@ -75,8 +75,8 @@ stressEcho <- stressEcho |>
                                        RecentAngioplasty == 1 ~ "yes"),
          RecentBypassSurgery = case_when(RecentBypassSurgery == 0 ~ "no",
                                          RecentBypassSurgery == 1 ~ "yes"),
-         death = case_when(death == 0 ~ "no",
-                           death == 1 ~ "yes"),
+         Death = case_when(Death == 0 ~ "no",
+                           Death == 1 ~ "yes"),
          HypertensionHistory = case_when(HypertensionHistory == 0 ~ "no",
                                          HypertensionHistory == 1 ~ "yes"),
          DiabetesHistory = case_when(DiabetesHistory == 0 ~ "no",
