@@ -74,7 +74,7 @@ Notes on summary statistics: The mean and median EF change values indicate that 
 
 ```{r}
 # visual comparison of baseline vs dobutamine EF
-ggplot(stressEcho, aes(
+scatter_plot <- ggplot(stressEcho, aes(
   x = `CardiacEjectionFraction(percent)`,
   y = `DobutamineEjectionFraction(percent)`,
   color = AnyEvent
@@ -124,7 +124,7 @@ Notes on summary statistics: Patients without a subsequent event experienced a l
 
 ```{r}
 # visual comparison using boxplot
-ggplot(stressEcho, aes(
+event_boxplot <- ggplot(stressEcho, aes(
   x = AnyEvent,
   y = EF_change,
   fill = AnyEvent
@@ -165,7 +165,7 @@ stressEcho |>
 
 ```{r}
 # Visual comparison by previous MI
-ggplot(stressEcho, aes(
+mi_boxplot <- ggplot(stressEcho, aes(
   x = MyocardialInfarctionHistory,
   y = EF_change,
   fill = MyocardialInfarctionHistory
@@ -190,7 +190,7 @@ Interpretation: Patients without a previous MI had slightly larger but similar m
 ```{r}
 # Summary statistics by gender
 stressEcho |>
-  group_by(gender) |>
+  group_by(Gender) |>
   summarise(
     Patients = n(),
     Mean = mean(EF_change, na.rm = TRUE),
@@ -201,10 +201,10 @@ stressEcho |>
 
 ```{r}
 # Visual comparison by gender
-ggplot(stressEcho, aes(
-  x = gender,
+gender_boxplot <- ggplot(stressEcho, aes(
+  x = Gender,
   y = EF_change,
-  fill = gender
+  fill = Gender
 )) +
   geom_boxplot(alpha = 0.8) +
   scale_fill_manual(
@@ -229,7 +229,7 @@ Next, we aim to use a multiple linear regression model to examine the associatio
 # multiple linear regression
 ef_model <- lm(
   EF_change ~ `CardiacEjectionFraction(percent)` +
-    age + gender + MyocardialInfarctionHistory,
+    Age + Gender + MyocardialInfarctionHistory,
   data = stressEcho
 )
 
@@ -251,7 +251,7 @@ results <- results |>
   )
 
 # Forest plot
-ggplot(results, aes(x = Estimate, y = Variable)) +
+forest_plot <- ggplot(results, aes(x = Estimate, y = Variable)) +
   geom_point(size = 2) +
   geom_errorbarh(aes(xmin = Lower, xmax = Upper), height = 0.2) +
   geom_vline(xintercept = 0, linetype = "dashed") +
@@ -279,7 +279,7 @@ diagnostics <- data.frame(
 )
 
 # Residuals vs fitted values
-ggplot(diagnostics, aes(x = Fitted, y = Residuals)) +
+residual_plot <- ggplot(diagnostics, aes(x = Fitted, y = Residuals)) +
   geom_point(color = pnw_palette("Starfish", 2)[1], alpha = 0.7) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_smooth(
@@ -299,7 +299,7 @@ Residuals vs fitted plot interpretation: The plot shows that the residuals are g
 
 ```{r}
 # normal Q-Q plot
-ggplot(diagnostics, aes(sample = Residuals)) +
+qq_plot <- ggplot(diagnostics, aes(sample = Residuals)) +
   stat_qq(color = pnw_palette("Starfish", 2)[1]) +
   stat_qq_line(color = pnw_palette("Starfish", 2)[2]) +
   labs(
@@ -327,7 +327,7 @@ stressEcho |>
   )
 ```
 
-Approcimately 38.4% of baseline EF measurements and 53.2% of dobutamine EF measurements are multiples of five. This suggests that some EF values may have been rounded rather than measured precisely, which consitutues an important limitation.
+Approximately 38.4% of baseline EF measurements and 53.2% of dobutamine EF measurements are multiples of five. This suggests that some EF values may have been rounded rather than measured precisely, which consitutues an important limitation.
 
 ### Overall conclusion
 
@@ -338,3 +338,11 @@ Patients who experienced subsequent events had smaller mean EF than those withou
 Previous MI and gender showed little difference in EF responce. Moreover, the multiple linear regression did not identify any statistically significant associations between EF change and baseline EF, age, gender or previous MI.
 
 The findings should be interpreted with some caution due to possible rounding of EF measurements and the limitations identified in the regression diagnostics.
+
+```{r}
+ggsave("../results/03_scatter_plot.png", scatter_plot, width = 8, height = 6, dpi = 300)
+ggsave("../results/03_event_boxplot.png", event_boxplot, width = 8, height = 6, dpi = 300)
+ggsave("../results/03_forest_plot.png", forest_plot, width = 8, height = 6, dpi = 300)
+ggsave("../results/03_residual_plot.png", residual_plot, width = 8, height = 6, dpi = 300)
+ggsave("../results/03_qq_plot.png", qq_plot, width = 8, height = 6, dpi = 300)
+```
